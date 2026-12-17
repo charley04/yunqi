@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f7f8fc">
+<title>孕期行动清单 · 从孕 8 周到宝宝出生</title>
+<style>
+:root{
+  --bg:#f6f7fb;
+  --surface:#ffffff;
+  --ink:#101828;
+  --ink-2:#344054;
+  --body:#4b5a70;
+  --muted:#5d6b82;
+  --soft:#7a8599;
+  --line:#e6e9f2;
+  --line-strong:#d7dcea;
+  --primary:#5b54e8;
+  --primary-dark:#4841c9;
+  --primary-soft:#f1f0ff;
+  --rose:#d9487a;
+  --red:#be185d;
+  --green:#0f8a5f;
+  --amber:#b45309;
+  --radius:20px;
+  --shadow-sm:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.04);
+  --shadow-md:0 12px 32px rgba(30,41,90,.08);
+  --font:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:var(--font);
+  color:var(--ink);
+  font-size:15px;
+  line-height:1.65;
+  background:
+    radial-gradient(1100px 620px at 88% -8%, rgba(224,231,255,.92), transparent 62%),
+    radial-gradient(960px 560px at -8% 2%, rgba(255,228,236,.82), transparent 62%),
+    radial-gradient(900px 540px at 52% 24%, rgba(224,247,250,.55), transparent 64%),
+    var(--bg);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+body.modal-open{overflow:hidden}
+button,input,select{font:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,p,ul{margin-top:0}
+[hidden]{display:none !important}
+::selection{background:#ddd9ff;color:#1d1a5e}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.container{width:min(1120px, calc(100% - 40px));margin:0 auto}
+.skip-link{position:fixed;left:16px;top:-60px;z-index:200;background:#171a2f;color:#fff;padding:10px 14px;border-radius:10px;font-size:13px;transition:top .2s}
+.skip-link:focus{top:10px}
+:focus-visible{outline:3px solid rgba(91,84,232,.45);outline-offset:2px}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(250,251,255,.84);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid rgba(223,227,239,.82)}
+.topbar-inner{height:64px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:-.01em;font-size:15px;flex:0 0 auto;color:var(--ink)}
+.brand-mark{width:31px;height:31px;border-radius:10px;background:linear-gradient(135deg,#5b54e8,#8b5cf6 55%,#ec4899);display:grid;place-items:center;color:#fff;box-shadow:0 5px 14px rgba(91,84,232,.3);flex:0 0 auto}
+.brand-mark svg{width:19px;height:19px;display:block}
+.topnav{display:flex;align-items:center;gap:1px;margin-left:4px}
+.topnav a{padding:8px 10px;border-radius:10px;font-size:13.5px;color:var(--muted);font-weight:500;transition:background .16s,color .16s;white-space:nowrap}
+.topnav a:hover{background:#eef0fa;color:var(--ink)}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.mini-progress{display:flex;align-items:center}
+.mini-ring{width:38px;height:38px;border-radius:50%;background:conic-gradient(var(--primary) var(--p,0%), #e8eaf4 0);display:grid;place-items:center;position:relative;transition:background .35s}
+.mini-ring::before{content:"";position:absolute;inset:4px;border-radius:50%;background:#fbfcff}
+.mini-ring span{position:relative;z-index:1;font-size:10.5px;font-weight:700;color:var(--ink-2);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:12px 18px;font-weight:600;font-size:14.5px;border:1px solid transparent;transition:transform .18s ease, background .18s ease, box-shadow .18s ease, border-color .18s ease, color .18s ease;white-space:nowrap;line-height:1.25;text-align:center}
+.btn svg{width:16px;height:16px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn-primary{color:#fff;background:linear-gradient(135deg,#5b54e8,#6d5df0);box-shadow:0 8px 20px rgba(91,84,232,.27)}
+.btn-primary:hover{background:linear-gradient(135deg,#4f48db,#6252e8);box-shadow:0 10px 24px rgba(91,84,232,.35)}
+.btn-secondary{background:#fff;border-color:var(--line-strong);color:var(--ink)}
+.btn-secondary:hover{border-color:#c3c9dd;background:#fbfcff}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink-2);padding:9px 13px;border-radius:11px;font-size:13px}
+.btn-ghost:hover{border-color:#cfd5e6;color:var(--ink);background:#fff;box-shadow:0 4px 12px rgba(16,24,40,.05)}
+.btn-ghost svg{width:14px;height:14px}
+
+/* ---------- hero ---------- */
+.hero{padding:26px 0 6px;position:relative}
+.hero-inner{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(350px,.82fr);gap:42px;align-items:center;padding:22px 0 20px}
+.hero-copy{min-width:0}
+.hero-copy > *{animation:fadeUp .55s cubic-bezier(.2,.7,.2,1) both}
+.hero-copy > *:nth-child(2){animation-delay:.05s}
+.hero-copy > *:nth-child(3){animation-delay:.1s}
+.hero-copy > *:nth-child(4){animation-delay:.15s}
+.hero-copy > *:nth-child(5){animation-delay:.2s}
+.eyebrow-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:600;color:#4c3fb8;background:rgba(255,255,255,.78);border:1px solid #e4e1fb;backdrop-filter:blur(8px);line-height:1.4}
+.pulse-dot{width:7px;height:7px;border-radius:50%;background:#e5487c;box-shadow:0 0 0 4px rgba(229,72,124,.14);animation:pulse 2.2s infinite;flex:0 0 auto}
+.hero h1{font-size:clamp(36px,4.65vw,57px);line-height:1.14;letter-spacing:-.042em;font-weight:700;margin:20px 0 18px;text-wrap:balance;color:#0d1326}
+.grad-text{background:linear-gradient(100deg,#554ee6 4%,#9b5cf0 48%,#e5487c 96%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-lead{font-size:16px;line-height:1.86;color:var(--muted);max-width:620px;margin:0 0 24px}
+.hero-lead strong{color:var(--ink-2);font-weight:600;white-space:nowrap}
+.hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin-bottom:20px}
+.hero-facts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:11px}
+.fact-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:10px;background:rgba(255,255,255,.68);border:1px solid rgba(222,226,240,.9);font-size:12.5px;color:var(--muted);line-height:1.4}
+.fact-chip strong{color:var(--ink);font-weight:650}
+.hero-note{font-size:12px;line-height:1.75;color:#667085;margin:0;max-width:610px}
+.dash{
+  position:relative;border-radius:28px;padding:24px;
+  background:linear-gradient(155deg,#eef0ff 0%,#f7f2ff 40%,#fff1f6 74%,#eefcfb 100%);
+  border:1px solid rgba(255,255,255,.92);
+  box-shadow:0 26px 64px rgba(72,68,160,.15), inset 0 1px 0 rgba(255,255,255,.85);
+  overflow:hidden;min-width:0;
+  animation:fadeUp .65s .1s cubic-bezier(.2,.7,.2,1) both;
+}
+.dash::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle at 32% 32%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%);top:-96px;right:-72px;pointer-events:none}
+.dash::after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(244,114,182,.13),rgba(244,114,182,0) 70%);bottom:-70px;left:-50px;pointer-events:none}
+.dash > *{position:relative;z-index:1}
+.dash-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.dash-label{font-size:10.5px;font-weight:700;color:#6b7280;letter-spacing:.1em;line-height:1.4}
+.dash-week{font-size:29px;font-weight:700;letter-spacing:-.035em;line-height:1.25;margin-top:3px;color:#151233;font-variant-numeric:tabular-nums}
+.dash-sub{font-size:12.5px;color:#667085;margin-top:1px}
+.dash-badge{font-size:12px;font-weight:650;color:#4f46a8;background:rgba(255,255,255,.75);border:1px solid rgba(124,108,242,.22);padding:6px 11px;border-radius:999px;white-space:nowrap;line-height:1.35}
+.dash-countdown{margin-top:18px;padding:15px 17px;background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.95);border-radius:18px;box-shadow:0 8px 24px rgba(91,84,232,.07);display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.cc-label{font-size:12.5px;color:#5d6b82;font-weight:500;margin-bottom:2px;line-height:1.4}
+.cc-num{font-size:46px;font-weight:700;line-height:1;letter-spacing:-.045em;color:#1d1a5e;font-variant-numeric:tabular-nums}
+.cc-num small{font-size:13.5px;font-weight:600;margin-left:5px;color:#5d6b82;letter-spacing:0}
+.dash-edd{text-align:right;font-size:11.5px;color:#667085;line-height:1.6;padding-bottom:2px}
+.dash-edd strong{display:block;font-size:13px;color:var(--ink);font-weight:650;letter-spacing:-.01em}
+.week-track{margin-top:17px}
+.track-head{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#5d6b82;margin-bottom:9px;line-height:1.4}
+.track-head span:last-child{font-weight:600;color:#4f46a8}
+.track-rail{height:8px;border-radius:99px;background:rgba(255,255,255,.82);position:relative;box-shadow:inset 0 1px 2px rgba(16,24,40,.07)}
+.track-fill{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#8b5cf6,#ec4899);transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.track-now{position:absolute;top:50%;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid #5b54e8;box-shadow:0 2px 8px rgba(91,84,232,.35);transition:left .7s cubic-bezier(.2,.7,.2,1);z-index:2}
+.track-now span{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:650;color:#4f46a8;white-space:nowrap;background:rgba(255,255,255,.86);padding:1px 6px;border-radius:6px;line-height:1.4}
+.track-ticks{position:relative;height:22px;margin-top:8px}
+.track-tick{position:absolute;top:0;transform:translateX(-50%);font-size:10.5px;color:#667085;white-space:nowrap;line-height:1.4}
+.track-tick-last{transform:translateX(-100%)}
+.dash-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.dash-stat{background:rgba(255,255,255,.64);border:1px solid rgba(255,255,255,.92);border-radius:14px;padding:10px 13px;min-width:0}
+.dash-stat span{display:block;font-size:11.5px;color:#6b7280;margin-bottom:2px;line-height:1.4}
+.dash-stat strong{font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.35;white-space:nowrap}
+
+/* ---------- sections ---------- */
+.section{padding:30px 0 0}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:18px}
+.section-eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.13em;color:var(--primary);margin-bottom:7px;display:flex;align-items:center;gap:8px;line-height:1.4}
+.section-eyebrow::before{content:"";width:18px;height:2px;border-radius:2px;background:currentColor;opacity:.75}
+.section h2{font-size:clamp(24px,2.65vw,32px);line-height:1.26;letter-spacing:-.032em;margin:0 0 8px;font-weight:700;color:#0d1326;text-wrap:balance}
+.section-desc{margin:0;color:var(--muted);font-size:14px;line-height:1.8;max-width:760px}
+
+/* ---------- now ---------- */
+.now-section{padding-top:24px}
+.now-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.now-card{display:flex;gap:12px;align-items:flex-start;padding:15px 15px 14px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);transition:border-color .18s,box-shadow .18s,transform .18s;min-width:0}
+.now-card:hover{border-color:#cfd4f7;box-shadow:0 10px 26px rgba(91,84,232,.09);transform:translateY(-2px)}
+.now-card .check{flex:0 0 auto;margin-top:1px}
+.now-body{min-width:0;flex:1}
+.now-meta{display:flex;align-items:center;gap:6px;margin-bottom:5px;flex-wrap:wrap}
+.now-num{font-size:10.5px;font-weight:700;color:#7b8698;font-family:var(--mono);letter-spacing:.02em;line-height:1.4}
+.now-card h3{font-size:14.5px;line-height:1.52;letter-spacing:-.01em;margin:0 0 6px;font-weight:650;color:var(--ink);overflow-wrap:anywhere}
+.now-when{font-size:12px;color:#667085;margin:0;display:flex;align-items:center;gap:5px;line-height:1.5}
+.now-when.is-urgent{color:#b45309;font-weight:600}
+.now-when.is-upcoming{color:#667085}
+.now-empty{padding:26px 22px;border:1px dashed #d6dbea;border-radius:18px;background:rgba(255,255,255,.72);color:var(--muted);font-size:14px;line-height:1.8;grid-column:1 / -1;text-align:center}
+.now-empty strong{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+
+/* ---------- check buttons ---------- */
+.check{width:30px;height:30px;border-radius:50%;border:1.8px solid #cbd3e3;background:#fff;display:grid;place-items:center;color:transparent;flex:0 0 auto;transition:background .18s,border-color .18s,color .18s,transform .18s,box-shadow .18s;padding:0;position:relative;line-height:0}
+.check:hover{border-color:var(--primary);background:#f4f3ff;transform:scale(1.06)}
+.check svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;transform:scale(.55);opacity:0;transition:transform .22s cubic-bezier(.34,1.56,.64,1),opacity .16s}
+.check[aria-checked="true"]{background:linear-gradient(135deg,#5b54e8,#7c6cf2);border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(91,84,232,.3)}
+.check[aria-checked="true"] svg{transform:scale(1);opacity:1}
+@keyframes popCheck{0%{transform:scale(.86)}55%{transform:scale(1.16)}100%{transform:scale(1)}}
+.just-done .check{animation:popCheck .36s cubic-bezier(.34,1.56,.64,1)}
+
+/* ---------- filters & timeline ---------- */
+.filter-bar{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:11px 13px;background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(10px);margin-bottom:12px}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink-2);padding:7px 11px;border-radius:999px;font-size:12.5px;font-weight:550;display:inline-flex;gap:5px;align-items:center;line-height:1.25;transition:background .16s,border-color .16s,color .16s,box-shadow .16s}
+.chip:hover{border-color:#c7cdf2;color:var(--primary-dark)}
+.chip .count{font-size:10.5px;color:#8a95a8;font-weight:600;font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"]{background:#171a2f;color:#fff;border-color:#171a2f;box-shadow:0 4px 12px rgba(23,26,47,.18)}
+.chip[aria-pressed="true"] .count{color:rgba(255,255,255,.7)}
+.switch{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2);cursor:pointer;user-select:none;white-space:nowrap;padding:5px 3px;line-height:1.4;font-weight:550}
+.switch input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.switch .track{width:36px;height:21px;border-radius:99px;background:#dfe3ef;position:relative;transition:background .2s;flex:0 0 auto}
+.switch .track::after{content:"";position:absolute;top:3px;left:3px;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.22);transition:transform .2s}
+.switch input:checked + .track{background:var(--primary)}
+.switch input:checked + .track::after{transform:translateX(15px)}
+.switch input:focus-visible + .track{outline:3px solid rgba(91,84,232,.4);outline-offset:2px}
+.filter-summary{font-size:12.5px;color:#667085;margin:0 2px 22px;display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;line-height:1.6}
+.filter-summary strong{color:var(--ink-2);font-weight:650}
+.phase{margin-bottom:32px}
+.phase:last-child{margin-bottom:0}
+.phase-head{display:flex;align-items:center;gap:13px;margin-bottom:12px;padding:13px 16px 13px 19px;background:rgba(255,255,255,.76);border:1px solid var(--line);border-radius:18px;position:relative;overflow:hidden}
+.phase-head::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--phase-color);opacity:.92}
+.phase-badge{width:42px;height:42px;border-radius:13px;background:var(--phase-soft);color:var(--phase-color);display:grid;place-items:center;font-weight:700;font-size:12.5px;letter-spacing:.01em;flex:0 0 auto;font-family:var(--mono)}
+.phase-info{flex:1;min-width:0}
+.phase-title-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.phase h3{font-size:17.5px;margin:0;font-weight:700;letter-spacing:-.02em;line-height:1.35;color:#0d1326}
+.phase-now-tag{font-size:10.5px;font-weight:650;color:#fff;background:var(--phase-color);padding:2px 8px;border-radius:999px;line-height:1.5;white-space:nowrap}
+.phase-sub{font-size:12px;color:#6b7280;margin-top:2px;line-height:1.5;font-variant-numeric:tabular-nums}
+.phase-progress{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.phase-count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.4}
+.phase-count strong{color:var(--ink);font-weight:650}
+.phase-bar{width:82px;height:6px;background:#e9ecf5;border-radius:99px;overflow:hidden}
+.phase-bar span{display:block;height:100%;background:var(--phase-color);border-radius:99px;transition:width .4s ease}
+.task-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.task{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 17px 16px 16px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:7px;transition:border-color .18s,box-shadow .18s,transform .18s,background .18s;position:relative;min-width:0}
+.task:hover{border-color:#d3d8f0;box-shadow:0 10px 26px rgba(30,41,90,.07);transform:translateY(-2px)}
+.task-top{display:flex;align-items:flex-start;gap:11px}
+.task-title-wrap{min-width:0;flex:1}
+.task-kicker{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px}
+.task-num{font-family:var(--mono);font-size:10.5px;font-weight:700;color:#7b8698;letter-spacing:.03em;line-height:1.5}
+.task-tag-soft{font-size:10.5px;color:#6b7280;background:#f5f7fb;border:1px dashed #d8dde9;padding:1px 7px;border-radius:999px;line-height:1.5;white-space:nowrap}
+.task h3{font-size:15.5px;line-height:1.5;letter-spacing:-.012em;margin:0;font-weight:650;color:var(--ink);overflow-wrap:anywhere}
+.task-date{display:flex;align-items:flex-start;gap:6px;font-size:12.5px;color:#647089;line-height:1.6;padding-left:41px;margin-top:-1px;font-variant-numeric:tabular-nums}
+.task-date svg{width:14px;height:14px;flex:0 0 auto;margin-top:3px;color:#8b95aa;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.task-desc{font-size:13px;line-height:1.78;color:var(--body);margin:0;padding-left:41px}
+.task.is-done{background:#fbfdfc;border-color:#d8eee3;box-shadow:none}
+.task.is-done:hover{border-color:#cbe5d8;box-shadow:0 6px 18px rgba(15,138,95,.07)}
+.task.is-done h3{text-decoration:line-through;text-decoration-color:#9bb9ab;text-decoration-thickness:1.5px;color:#61766c}
+.task.is-done .task-desc,.task.is-done .task-date{color:#74877d}
+.task.is-done .task-num{color:#9fb3a7}
+.state-badge{font-size:10.5px;padding:1px 7px;border-radius:999px;font-weight:650;line-height:1.55;white-space:nowrap}
+.state-badge.active{background:#e8f7ef;color:#0b7a53}
+.state-badge.overdue{background:#fff1e3;color:#b45309}
+.cat{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;font-size:10.5px;font-weight:650;line-height:1.35;white-space:nowrap}
+.cat-check{background:#e0f2fe;color:#0369a1}
+.cat-book{background:#ede9fe;color:#6d28d9}
+.cat-admin{background:#fef3c7;color:#92400e}
+.cat-health{background:#dcfce7;color:#166534}
+.cat-prep{background:#ccfbf1;color:#0f766e}
+.cat-choice{background:#fce7f3;color:#be185d}
+.empty-state{padding:38px 20px;text-align:center;border:1px dashed #d6dbea;border-radius:20px;background:rgba(255,255,255,.72);color:var(--muted);font-size:14px;line-height:1.8}
+.empty-state strong{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.empty-state button{margin-top:12px}
+
+/* ---------- decisions ---------- */
+.decision-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-bottom:12px}
+.decision-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 18px 17px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;min-width:0;transition:border-color .18s,box-shadow .18s,background .18s}
+.decision-card:hover{border-color:#d3d8f0;box-shadow:0 10px 26px rgba(30,41,90,.07)}
+.decision-top{display:flex;align-items:center;gap:9px;margin-bottom:11px}
+.decision-num{font-family:var(--mono);font-size:10.5px;font-weight:700;color:#7b8698;letter-spacing:.03em;line-height:1.5}
+.decision-status{margin-left:auto;font-size:11px;font-weight:650;padding:3px 9px;border-radius:999px;background:#f2f4fa;color:#667085;line-height:1.5;white-space:nowrap}
+.decision-card.is-done{border-color:#cbe8da;background:linear-gradient(180deg,#fbfefc 0%,#fff 62%)}
+.decision-card.is-done .decision-status{background:#e3f6ec;color:#0b7a53}
+.decision-card h3{font-size:17px;line-height:1.4;margin:0 0 5px;letter-spacing:-.02em;font-weight:700;color:#0d1326}
+.decision-desc{font-size:12.5px;line-height:1.75;color:var(--muted);margin:0 0 13px}
+.field-label{display:block;font-size:12px;font-weight:650;color:var(--ink-2);margin-bottom:6px;line-height:1.5}
+.decision-input{width:100%;height:42px;border:1px solid #d9deeb;border-radius:11px;padding:0 12px;background:#fbfcff;color:var(--ink);font-size:13px;line-height:1.3;transition:border-color .18s,box-shadow .18s,background .18s;margin-bottom:7px}
+.decision-input::placeholder{color:#9aa5b6}
+.decision-input:hover{border-color:#c3cae4}
+.decision-input:focus{outline:none;border-color:#8a80f4;background:#fff;box-shadow:0 0 0 4px rgba(91,84,232,.12)}
+.decision-input.is-error{border-color:#e5487c;background:#fffafb;box-shadow:0 0 0 4px rgba(229,72,124,.12)}
+.decision-error{font-size:12px;color:var(--red);margin:-1px 0 7px;line-height:1.55}
+.criteria{list-style:none;padding:0;margin:4px 0 13px;display:grid;gap:6px}
+.criteria li{position:relative;padding-left:19px;font-size:12.5px;line-height:1.66;color:var(--body)}
+.criteria li::before{content:"";position:absolute;left:2px;top:7px;width:6px;height:6px;border-radius:50%;background:#a9a2f4}
+.decision-tip{font-size:12px;line-height:1.72;color:#667085;background:#f7f8fc;border:1px solid #eef0f7;border-radius:12px;padding:10px 12px;margin:auto 0 0}
+.compare{margin-top:0;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-sm);overflow:hidden}
+.compare-head{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;padding:15px 18px;border-bottom:1px solid #edf0f7;flex-wrap:wrap}
+.compare-title{font-size:15px;font-weight:700;letter-spacing:-.015em;color:var(--ink);line-height:1.45;margin-bottom:2px}
+.compare-note{font-size:12px;color:#667085;line-height:1.6}
+.tabs{display:inline-flex;background:#f2f4fa;border:1px solid #e7eaf3;border-radius:12px;padding:3px;gap:2px;flex:0 0 auto}
+.tab{border:0;background:transparent;padding:7px 12px;border-radius:9px;font-size:12.5px;font-weight:600;color:#647089;line-height:1.35;white-space:nowrap;transition:background .16s,color .16s,box-shadow .16s}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(16,24,40,.11)}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.compare table{width:100%;min-width:780px;border-collapse:collapse;font-size:13px;line-height:1.7}
+.compare th,.compare td{padding:12px 15px;text-align:left;vertical-align:top;border-bottom:1px solid #eef1f7}
+.compare thead th{background:#fafbfe;font-size:12px;font-weight:700;color:#344054;letter-spacing:.01em;white-space:nowrap}
+.compare tbody th{font-weight:650;color:#344054;background:#fcfcff;width:108px;white-space:nowrap}
+.compare tbody tr:last-child th,.compare tbody tr:last-child td{border-bottom:0}
+.compare td{color:var(--body)}
+.compare td strong{font-weight:650;color:var(--ink)}
+.compare .col-accent{background:#fbfaff}
+.compare thead .col-accent{background:#f8f6ff;color:#4c3fb8}
+
+/* ---------- bag ---------- */
+.bag-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow-sm)}
+.bag-head{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;margin-bottom:14px;padding:0 2px}
+.bag-total{font-size:13px;color:var(--ink-2);font-weight:600;display:flex;align-items:center;gap:11px;line-height:1.4;font-variant-numeric:tabular-nums}
+.bag-bar{width:128px;height:7px;background:#e9ecf5;border-radius:99px;overflow:hidden}
+.bag-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#0f8f86,#5b54e8);border-radius:99px;transition:width .35s ease}
+.bag-hint{font-size:12px;color:#667085;line-height:1.5}
+.bag-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bag-group{border:1px solid #edf0f7;border-radius:16px;padding:13px 13px 13px;background:#fbfcff;min-width:0}
+.bag-group-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.bag-group-head h3{font-size:13.5px;margin:0;font-weight:700;display:flex;align-items:center;gap:8px;line-height:1.4;color:var(--ink);letter-spacing:-.01em}
+.bag-group-head h3::before{content:"";width:8px;height:8px;border-radius:3px;background:var(--group-color,#5b54e8);flex:0 0 auto}
+.bag-group-count{font-size:11px;color:#7a8599;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.4}
+.bag-chips{display:flex;flex-wrap:wrap;gap:7px}
+.bag-chip{display:inline-flex;align-items:center;gap:7px;border:1px solid #dde2ee;background:#fff;color:var(--ink-2);border-radius:999px;padding:6px 11px 6px 7px;font-size:12.5px;line-height:1.4;min-height:34px;transition:background .16s,border-color .16s,color .16s;text-align:left}
+.bag-chip:hover{border-color:#bfc6ee;background:#faf9ff}
+.chip-check{width:18px;height:18px;border-radius:50%;border:1.5px solid #c9d0e0;display:grid;place-items:center;flex:0 0 auto;color:transparent;transition:background .16s,border-color .16s,color .16s;line-height:0}
+.chip-check svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.bag-chip[aria-pressed="true"]{background:#f3fbf8;border-color:#bfe3d4;color:#607c71;text-decoration:line-through;text-decoration-color:#8fb2a3;text-decoration-thickness:1.3px}
+.bag-chip[aria-pressed="true"] .chip-check{background:#12946a;border-color:#12946a;color:#fff}
+
+/* ---------- paperwork ---------- */
+.table-card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-sm);overflow:hidden}
+.paper-table{width:100%;min-width:830px;border-collapse:collapse;font-size:13px;line-height:1.7}
+.paper-table th,.paper-table td{padding:12px 15px;text-align:left;vertical-align:top;border-bottom:1px solid #eef1f7}
+.paper-table thead th{background:#fafbfe;font-size:12px;font-weight:700;color:#344054;white-space:nowrap}
+.paper-table tbody th{font-weight:650;color:var(--ink);white-space:nowrap;background:#fcfcff}
+.paper-table tbody tr:last-child th,.paper-table tbody tr:last-child td{border-bottom:0}
+.paper-table td{color:var(--body)}
+.paper-table td:nth-child(2){white-space:nowrap;color:#4c3fb8;font-weight:600}
+.table-foot{padding:11px 15px;border-top:1px solid #eef1f7;background:#fafbfe;font-size:12px;color:#667085;line-height:1.65}
+
+/* ---------- red flags ---------- */
+.red-card{background:linear-gradient(135deg,#fff4f6 0%,#fff9f7 100%);border:1px solid #f6d0db;border-radius:22px;padding:22px;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.38fr);gap:24px;align-items:start;box-shadow:0 10px 30px rgba(190,24,93,.05)}
+.red-title{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:700;color:#881337;letter-spacing:-.025em;margin:0 0 9px;line-height:1.35}
+.red-icon{width:36px;height:36px;border-radius:12px;background:#ffe1e8;color:#be185d;display:grid;place-items:center;flex:0 0 auto}
+.red-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.red-lead{font-size:13px;line-height:1.8;color:#7a3348;margin:0 0 12px}
+.red-call{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:650;color:#9f1239;background:#fff;border:1px solid #f3c7d2;border-radius:10px;padding:8px 11px;line-height:1.45}
+.red-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+.red-list li{position:relative;padding-left:17px;font-size:12.5px;line-height:1.7;color:#5f2a3a}
+.red-list li::before{content:"";position:absolute;left:2px;top:7px;width:6px;height:6px;border-radius:50%;background:#e5487c;flex:0 0 auto}
+.red-list strong{font-weight:650;color:#7f1d3a}
+
+/* ---------- footer ---------- */
+.footer{padding:28px 0 46px;color:#667085;font-size:12px;line-height:1.8}
+.footer-inner{border-top:1px solid #e1e5ef;padding-top:18px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.footer-copy{max-width:800px}
+.footer strong{color:#4b5a70;font-weight:650}
+.footer-meta{white-space:nowrap;line-height:1.9}
+
+/* ---------- modal ---------- */
+.modal-backdrop{position:fixed;inset:0;z-index:120;background:rgba(15,23,42,.44);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:18px;overflow-y:auto}
+.modal{width:min(540px,100%);background:#fff;border-radius:24px;padding:26px 26px 22px;position:relative;box-shadow:0 30px 80px rgba(15,23,42,.28);border:1px solid rgba(255,255,255,.85);animation:modalIn .22s ease both;max-height:calc(100vh - 36px);overflow-y:auto}
+.modal-kicker{font-size:11px;font-weight:700;letter-spacing:.13em;color:var(--primary);margin-bottom:5px;line-height:1.4}
+.modal h3{font-size:22px;letter-spacing:-.028em;margin:0 0 10px;line-height:1.35;color:#0d1326;padding-right:34px}
+.modal-text{font-size:13px;line-height:1.8;color:var(--muted);margin:0 0 17px}
+.modal-text strong{color:var(--ink);font-weight:650}
+.date-selects{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:9px}
+.date-selects select{height:42px;border:1px solid #d9deeb;border-radius:11px;background-color:#fbfcff;padding:0 30px 0 12px;font-size:14px;color:var(--ink);font-weight:600;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23647089' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:11px 8px;cursor:pointer;transition:border-color .18s,box-shadow .18s;line-height:1.3}
+.date-selects select:hover{border-color:#c3cae4}
+.date-selects select:focus{outline:none;border-color:#8a80f4;background-color:#fff;box-shadow:0 0 0 4px rgba(91,84,232,.12)}
+.date-selects select option{color:var(--ink);background:#fff}
+.date-selects > span{font-size:13px;color:var(--muted);font-weight:500;margin-right:3px}
+#eddYear{min-width:92px}
+#eddMonth,#eddDay{min-width:72px}
+.modal-preview{font-size:13px;font-weight:600;color:#3f3a9e;background:#f4f3ff;border:1px solid #e5e2ff;padding:9px 12px;border-radius:11px;margin:0;line-height:1.55}
+.modal-error{font-size:12.5px;color:var(--red);margin:8px 0 0;line-height:1.55}
+.modal-actions{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap;margin-top:17px}
+.modal-actions-right{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.modal-actions .btn{padding:10px 15px;font-size:13.5px;border-radius:11px}
+.modal-danger{margin-top:17px;padding-top:13px;border-top:1px solid #eef1f7;font-size:12px;color:#7a8599;display:flex;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;align-items:center;line-height:1.6}
+.link-danger{border:0;background:none;color:var(--red);font-size:12px;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:3px 0;cursor:pointer;line-height:1.5}
+.link-danger:hover{color:#9f1239}
+.modal-close{position:absolute;top:15px;right:15px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;color:#647089;display:grid;place-items:center;transition:background .16s,color .16s,border-color .16s;padding:0}
+.modal-close:hover{background:#f7f8fc;color:var(--ink);border-color:#cfd5e6}
+.modal-close svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+
+/* ---------- toast & confetti ---------- */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);z-index:200;background:#171a2f;color:#fff;font-size:13px;font-weight:550;line-height:1.5;padding:11px 17px;border-radius:13px;box-shadow:0 16px 40px rgba(15,23,42,.28);opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.confetti{position:fixed;top:-16px;width:8px;height:14px;border-radius:2px;z-index:300;pointer-events:none;animation:confettiFall 2.5s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes confettiFall{0%{opacity:1;transform:translate(0,0) rotate(0deg)}100%{opacity:0;transform:translate(var(--dx,0),105vh) rotate(var(--rot,360deg))}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes modalIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(229,72,124,.13)}50%{box-shadow:0 0 0 7px rgba(229,72,124,.04)}}
+
+/* ---------- responsive ---------- */
+@media (max-width:1060px){
+  .topnav{display:none}
+  .hero-inner{gap:30px}
+}
+@media (max-width:920px){
+  .hero{padding-top:12px}
+  .hero-inner{grid-template-columns:1fr;gap:24px;padding:14px 0 12px}
+  .hero-copy{max-width:760px}
+  .dash{max-width:560px}
+  .now-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .red-card{grid-template-columns:1fr;gap:15px}
+}
+@media (max-width:800px){
+  .section-head{flex-direction:column;align-items:flex-start;gap:4px}
+  .task-grid{grid-template-columns:1fr}
+  .bag-groups{grid-template-columns:1fr}
+  .red-list{grid-template-columns:1fr}
+}
+@media (max-width:680px){
+  .phase-head{flex-wrap:wrap;row-gap:9px}
+  .phase-progress{flex:1 0 100%;justify-content:flex-start;padding-left:55px}
+  .compare-head{align-items:flex-start;flex-direction:column}
+  .modal-actions{align-items:stretch}
+  .modal-actions-right{width:100%}
+  .modal-actions-right .btn{flex:1}
+}
+@media (max-width:600px){
+  .container{width:calc(100% - 24px)}
+  .topbar-inner{height:58px;gap:10px}
+  .brand{font-size:14px;gap:8px}
+  .brand-mark{width:29px;height:29px;border-radius:9px}
+  .top-actions{gap:7px}
+  .btn-ghost{padding:8px 10px;font-size:12px}
+  .btn-ghost svg{display:none}
+  html{scroll-padding-top:74px}
+  .hero h1{font-size:clamp(33px,9.2vw,42px);letter-spacing:-.04em;margin:16px 0 14px}
+  .hero-lead{font-size:14.5px;line-height:1.82;margin-bottom:19px}
+  .eyebrow-pill{font-size:11.5px;padding:6px 10px}
+  .hero-actions{gap:9px;margin-bottom:16px}
+  .hero-actions .btn{flex:1 1 auto;padding:11px 14px;font-size:13.5px}
+  .fact-chip{font-size:12px;padding:5px 9px}
+  .dash{padding:18px 17px 17px;border-radius:23px;max-width:none}
+  .dash-week{font-size:26px}
+  .dash-countdown{padding:13px 14px;margin-top:15px}
+  .cc-num{font-size:42px}
+  .dash-edd strong{font-size:12.5px}
+  .dash-stat{padding:9px 11px}
+  .now-grid{grid-template-columns:1fr;gap:9px}
+  .now-card{padding:13px 13px 12px}
+  .section{padding-top:25px}
+  .section h2{font-size:24px}
+  .section-desc{font-size:13.5px;line-height:1.75}
+  .filter-bar{padding:10px;gap:8px}
+  .chip{font-size:12px;padding:6px 9px}
+  .filter-summary{margin-bottom:18px;font-size:12px}
+  .task{padding:14px;border-radius:16px}
+  .task-date,.task-desc{padding-left:0}
+  .task-date{margin-top:0}
+  .task h3{font-size:15px}
+  .task-desc{font-size:13px;line-height:1.75}
+  .phase-head{padding:12px 13px 12px 17px;gap:10px}
+  .phase-badge{width:38px;height:38px;border-radius:11px;font-size:11.5px}
+  .phase-progress{padding-left:48px}
+  .phase-bar{width:70px}
+  .decision-grid{grid-template-columns:1fr;gap:9px}
+  .decision-card{padding:16px}
+  .compare-head{padding:13px 14px}
+  .bag-card{padding:13px}
+  .bag-group{padding:12px}
+  .red-card{padding:17px 15px;border-radius:19px}
+  .red-title{font-size:19px}
+  .footer{padding:22px 0 36px}
+  .footer-meta{white-space:normal}
+  .modal{padding:22px 18px 18px;border-radius:21px}
+  .modal h3{font-size:20px}
+  .date-selects{gap:5px;flex-wrap:nowrap}
+  .date-selects > span{font-size:12.5px;margin-right:0}
+  .date-selects select{height:40px;font-size:13.5px;padding-left:9px;padding-right:24px;background-position:right 8px center;background-size:10px 7px}
+  #eddYear{min-width:0;width:80px}
+  #eddMonth,#eddDay{min-width:0;width:54px}
+  .modal-actions{flex-direction:column;align-items:stretch}
+  .modal-actions > .btn{order:2}
+  .modal-actions-right{order:1;margin-left:0}
+  .modal-actions-right .btn{flex:1}
+  .toast{bottom:18px;font-size:12.5px}
+}
+@media (max-width:380px){
+  .modal{padding-left:15px;padding-right:15px}
+  .btn-ghost span.long-text{display:none}
+  .btn-ghost{padding:8px 9px}
+  .dash-edd{font-size:10.5px}
+  .dash-edd strong{font-size:11.5px}
+  .cc-num{font-size:38px}
+  .tab{padding:7px 9px;font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+}
+@media print{
+  body{background:#fff}
+  .topbar,.filter-bar,.now-section,.compare .tabs,.modal-backdrop,.toast,.bag-hint,.btn{display:none !important}
+  .hero{padding-top:0}
+  .task,.decision-card,.phase-head,.bag-card,.red-card,.compare,.table-card{break-inside:avoid;box-shadow:none}
+  .task-grid{grid-template-columns:1fr 1fr}
+  main{padding-top:0}
+  .footer{padding-bottom:0}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="#top" aria-label="孕期行动表，回到顶部">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2s-7.2-4.5-7.2-9.9A4 4 0 0 1 12 7.4a4 4 0 0 1 7.2 2.9c0 5.4-7.2 9.9-7.2 9.9z" fill="currentColor"/><path d="M8.3 12.1h2.1l1.1-2.2 1.7 4.1 1-1.9h1.6" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span>孕期行动表</span>
+    </a>
+    <nav class="topnav" aria-label="页面导航">
+      <a href="#now">现在做</a>
+      <a href="#timeline">时间轴</a>
+      <a href="#decisions">怎么选</a>
+      <a href="#bag">待产包</a>
+      <a href="#paperwork">办证</a>
+      <a href="#redflags">安全红线</a>
+    </nav>
+    <div class="top-actions">
+      <div class="mini-progress" id="miniProgress" role="img" aria-label="全部行动完成进度">
+        <div class="mini-ring" id="miniRing" style="--p:0%"><span id="headerCount">0/40</span></div>
+      </div>
+      <button class="btn btn-ghost js-open-settings" type="button" aria-haspopup="dialog" aria-controls="settingsModal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="3"/><path d="M8 3.5v4M16 3.5v4M4 10h16"/></svg>
+        <span><span class="long-text">调整</span>预产期</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <div class="eyebrow-pill"><span class="pulse-dot" aria-hidden="true"></span>孕期行动清单 · <span id="heroTotal">40</span> 项可打勾</div>
+        <h1>从孕 8 周到宝宝出生，<br><span class="grad-text">一张能打勾的行动表</span></h1>
+        <p class="hero-lead">给太太的孕期安排：33 岁，按单胎、无特殊合并症的常规路径编排。<strong>从建档、产检、选医生、选产房</strong><strong>到待产和报销</strong>，都落到具体日期；做完一项，点一下圆圈就好。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#now">看现在该做什么
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <button class="btn btn-secondary js-open-settings" type="button" aria-haspopup="dialog" aria-controls="settingsModal">调整预产期</button>
+        </div>
+        <div class="hero-facts">
+          <span class="fact-chip">太太 <strong>33 岁</strong></span>
+          <span class="fact-chip">预产期 <strong id="heroEdd">2027年7月29日（周四）</strong></span>
+          <span class="fact-chip">常规单胎路径</span>
+        </div>
+        <p class="hero-note">默认按 2026年12月17日 孕 8 周 0 天推算；如果医院 B 超已校正，点「调整预产期」即可全表重算。双胎、辅助生殖、瘢痕子宫或高血压、糖尿病、甲状腺疾病等情况，请按医生方案加密产检。</p>
+      </div>
+
+      <aside class="dash" aria-label="孕期关键数据">
+        <div class="dash-top">
+          <div>
+            <div class="dash-label">今天 · TODAY</div>
+            <div class="dash-week" id="heroGa">孕 8 周 0 天</div>
+            <div class="dash-sub" id="heroToday">2026年12月17日（周四）</div>
+          </div>
+          <span class="dash-badge" id="heroPhase">孕早期</span>
+        </div>
+        <div class="dash-countdown">
+          <div>
+            <div class="cc-label" id="heroLeftLabel">距离预产期</div>
+            <div class="cc-num"><span id="heroDaysLeft">224</span><small>天</small></div>
+          </div>
+          <div class="dash-edd">预产期<strong id="dashEdd">2027年7月29日（周四）</strong></div>
+        </div>
+        <div class="week-track">
+          <div class="track-head"><span>孕周进度</span><span id="trackPct">已走过 20%</span></div>
+          <div class="track-rail">
+            <div class="track-fill" id="trackFill" style="width:20%"></div>
+            <div class="track-now" id="trackNow" style="left:20%"><span>今天</span></div>
+          </div>
+          <div class="track-ticks" aria-hidden="true">
+            <span class="track-tick" style="left:30%">12周 NT</span>
+            <span class="track-tick" style="left:55%">22周 大排畸</span>
+            <span class="track-tick track-tick-last" style="left:92.5%">37周 足月</span>
+          </div>
+        </div>
+        <div class="dash-stats">
+          <div class="dash-stat"><span>全部行动完成</span><strong id="dashDone">0 / 40</strong></div>
+          <div class="dash-stat"><span>现在可做</span><strong id="dashNow">6 项</strong></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section now-section" id="now" aria-labelledby="nowHeading">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">现在先做 · NOW</div>
+          <h2 id="nowHeading">按当前孕周，先把最要紧的做掉</h2>
+          <p class="section-desc">这里会自动挑出「进行中」和「已过建议时间」的任务，做完一项，后面的任务会补上来。建档号、NT 号和大排畸号通常最抢手，越早约越主动；点卡片左上角的圆圈直接打勾。</p>
+        </div>
+      </div>
+      <div class="now-grid" id="nowGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="timeline" aria-labelledby="timelineHeading">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">关键时间轴 · TIMELINE</div>
+          <h2 id="timelineHeading">从今天到产后 42 天，共 37 项行动</h2>
+          <p class="section-desc">按孕周排好，每张卡片都标了建议日期段。37 项时间轴行动加上文末 3 项关键选择，合计 40 项；点圆圈打勾，进度自动保存在这台设备的浏览器里。</p>
+        </div>
+      </div>
+      <div class="filter-bar" aria-label="任务筛选">
+        <div class="chips" id="catFilters" role="group" aria-label="按类别筛选"></div>
+        <label class="switch" for="hideDone">
+          <input type="checkbox" id="hideDone">
+          <span class="track" aria-hidden="true"></span>
+          <span>只看未完成</span>
+        </label>
+      </div>
+      <div class="filter-summary" id="filterSummary"></div>
+      <div id="timelineList"></div>
+    </div>
+  </section>
+
+  <section class="section" id="decisions" aria-labelledby="decisionsHeading">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">关键选择 · DECISIONS</div>
+          <h2 id="decisionsHeading">选医院、选医生、选产房</h2>
+          <p class="section-desc">把最后的选择写下来，才算真正落地。填上你们定下的答案，再点左上角圆圈确认，计入 40 项总进度；拿不准时，先看下面的对比表。</p>
+        </div>
+      </div>
+      <div class="decision-grid" id="decisionGrid"></div>
+      <div class="compare" id="compare">
+        <div class="compare-head">
+          <div>
+            <div class="compare-title">选医生 vs 选产房，一张表看差别</div>
+            <div class="compare-note">只比结构不比价：费用因城市、医院、房型差异很大，以医院书面报价和当地医保政策为准；手机上可左右滑动表格。</div>
+          </div>
+          <div class="tabs" role="tablist" aria-label="选择对比">
+            <button class="tab" id="tab-doctor" role="tab" aria-selected="true" aria-controls="panel-doctor" type="button">选医生 / 门诊</button>
+            <button class="tab" id="tab-room" role="tab" aria-selected="false" aria-controls="panel-room" type="button" tabindex="-1">选产房 / 房型</button>
+          </div>
+        </div>
+        <div id="panel-doctor" role="tabpanel" aria-labelledby="tab-doctor">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">维度</th>
+                  <th scope="col">普通产科门诊</th>
+                  <th scope="col" class="col-accent">特需 / 专家门诊</th>
+                  <th scope="col">私立 / 高端产科</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">适合谁</th>
+                  <td>无特殊高危、追求规范与性价比，愿意按流程复诊</td>
+                  <td class="col-accent">希望少排队、固定专家、每次能多问几句</td>
+                  <td>重视隐私、环境、陪伴和服务体验，预算较宽裕</td>
+                </tr>
+                <tr>
+                  <th scope="row">费用</th>
+                  <td>多数项目走医保，自费比例相对低</td>
+                  <td class="col-accent">挂号/诊疗费更高，部分项目自费，先问清单</td>
+                  <td>多为套餐制，总价最高；套餐外项目另计</td>
+                </tr>
+                <tr>
+                  <th scope="row">等候与沟通</th>
+                  <td>人多、单次问诊几分钟，自己要提前列好问题</td>
+                  <td class="col-accent">预约制，等候较短，问诊时间相对从容</td>
+                  <td>预约制、环境安静，常有陪诊和客服跟进</td>
+                </tr>
+                <tr>
+                  <th scope="row">医生连续性</th>
+                  <td>多为医疗组轮值，按医院排班接诊</td>
+                  <td class="col-accent">可指定专家，但临时发动仍可能由值班团队接</td>
+                  <td>主诊医生 + 团队；一定问清夜间、节假日谁在院</td>
+                </tr>
+                <tr>
+                  <th scope="row">分娩保障</th>
+                  <td>依托综合救治能力，急危重症响应稳</td>
+                  <td class="col-accent">与普通门诊同院共享抢救资源，重点看新生儿科</td>
+                  <td>确认与哪家三甲有转诊/会诊通道，有无新生儿科</td>
+                </tr>
+                <tr>
+                  <th scope="row">要留意的坑</th>
+                  <td>热门医生号难挂，产检要预留半天</td>
+                  <td class="col-accent">特需费用多数地区不走生育险；问清是否含超声</td>
+                  <td>低价套餐引流、后续加项；退改和转诊条款写进合同</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div id="panel-room" role="tabpanel" aria-labelledby="tab-room" hidden>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">维度</th>
+                  <th scope="col">普通病房（多人间）</th>
+                  <th scope="col" class="col-accent">双人间 / 单人间</th>
+                  <th scope="col">LDR / 家庭化产房</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">适合谁</th>
+                  <td>预算优先，不在意陪护和隐私条件</td>
+                  <td class="col-accent">想要一定隐私和休息质量，希望家人能陪</td>
+                  <td>希望待产、分娩、恢复在同一房间，家人全程陪伴</td>
+                </tr>
+                <tr>
+                  <th scope="row">隐私与休息</th>
+                  <td>较低，多人间、宝宝轮流哭，灯光和探视较杂</td>
+                  <td class="col-accent">单人间隐私好；双人间看室友和隔帘</td>
+                  <td>独立空间，隐私最好，但房量少要早问</td>
+                </tr>
+                <tr>
+                  <th scope="row">陪产与陪护</th>
+                  <td>限制较多，有的医院不允许陪产</td>
+                  <td class="col-accent">通常可 1 人陪护，能否陪产要单独确认</td>
+                  <td>多支持丈夫陪产，是否加收、是否可全程陪要问清</td>
+                </tr>
+                <tr>
+                  <th scope="row">无痛分娩</th>
+                  <td>看医院是否 24 小时有麻醉医生，和房型无关</td>
+                  <td class="col-accent">同上，优先选麻醉医生驻院、随叫随到的医院</td>
+                  <td>同上，问清夜间和节假日麻醉怎么安排</td>
+                </tr>
+                <tr>
+                  <th scope="row">费用</th>
+                  <td>最低，床位费按医保政策部分报销</td>
+                  <td class="col-accent">中高，单间/VIP 多为自费或加收</td>
+                  <td>最高，通常是套餐或全自费，顺转剖是否补差价要问</td>
+                </tr>
+                <tr>
+                  <th scope="row">要问清</th>
+                  <td>男女混住、卫生间、陪护床、储物空间</td>
+                  <td class="col-accent">发动当天满房怎么调、差价怎么退、能否提前订</td>
+                  <td>LDR 待产—分娩—恢复一体；导乐、无痛、陪产是否另收</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="bag" aria-labelledby="bagHeading">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">入院待产包 · HOSPITAL BAG</div>
+          <h2 id="bagHeading">28 件东西，36 周前装好放门口</h2>
+          <p class="section-desc">独立清单，不计入上面的 40 项进度；点任意一项切换打包状态，同样自动保存在本机。先问医院提供什么，再按需准备，别囤太多。</p>
+        </div>
+      </div>
+      <div class="bag-card">
+        <div class="bag-head">
+          <div class="bag-total"><span id="bagCountText">已打包 0 / 28 件</span><div class="bag-bar" aria-hidden="true"><span id="bagBarFill"></span></div></div>
+          <span class="bag-hint">证件装一个透明文件袋，妈妈和宝宝用品分袋装</span>
+        </div>
+        <div class="bag-groups" id="bagGroups"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="paperwork" aria-labelledby="paperworkHeading">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">证件与手续 · PAPERWORK</div>
+          <h2 id="paperworkHeading">别漏掉的 6 件手续</h2>
+          <p class="section-desc">各地名称、时限和材料不一样，出发前先打一个电话确认；所有原件拍照加密备份，复印件多备两份。下列时限为常见做法，以当地通知为准；手机上表格可左右滑动。</p>
+        </div>
+      </div>
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="paper-table">
+            <thead>
+              <tr>
+                <th scope="col">事项</th>
+                <th scope="col">什么时候办</th>
+                <th scope="col">在哪办</th>
+                <th scope="col">带什么 / 填什么</th>
+                <th scope="col">办完留什么</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">生育登记</th>
+                <td>孕 8–12 周，尽早</td>
+                <td>本地政务网、医保小程序或街道窗口</td>
+                <td>双方身份证、结婚证、户口本（按页面提示）</td>
+                <td>电子回执截图，后面备案和津贴会用到</td>
+              </tr>
+              <tr>
+                <th scope="row">医保 / 生育保险备案</th>
+                <td>孕 8–14 周</td>
+                <td>单位 HR 或当地医保窗口</td>
+                <td>身份证、医保卡、生育登记回执；问清定点医院</td>
+                <td>备案成功页面、HR 和医保窗口电话</td>
+              </tr>
+              <tr>
+                <th scope="row">出生医学证明</th>
+                <td>宝宝出生后 1 个月内，出院前能办就办</td>
+                <td>分娩医院或当地线上申领入口</td>
+                <td>双方身份证、结婚证、出院小结；先起好宝宝名字</td>
+                <td>原件 + 多份复印件/照片，名字提交后难改</td>
+              </tr>
+              <tr>
+                <th scope="row">新生儿落户</th>
+                <td>出生后尽快，按当地时限</td>
+                <td>户籍地派出所或政务网</td>
+                <td>出生医学证明、户口本、父母身份证、结婚证</td>
+                <td>宝宝户口页照片，后续医保参保要用</td>
+              </tr>
+              <tr>
+                <th scope="row">新生儿医保</th>
+                <td>尽量出生后 90 天内（各地不同）</td>
+                <td>医保小程序、社区或政务窗口</td>
+                <td>出生医学证明、户口本、监护人身份证</td>
+                <td>参保凭证和缴费记录，问清出生住院费用能否追溯报销</td>
+              </tr>
+              <tr>
+                <th scope="row">生育津贴 / 分娩报销</th>
+                <td>产后按当地时限，常见 3–6 个月内</td>
+                <td>单位 HR 或医保窗口</td>
+                <td>出生证明、出院小结、发票、费用清单、银行卡</td>
+                <td>产检到住院的所有票据集中一个信封，别丢</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-foot">常见做法整理，不是政策原文。办理前先打 12345 / 12393 或医院医保办电话确认，能少跑一趟。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="redflags" aria-labelledby="redHeading">
+    <div class="container">
+      <div class="red-card">
+        <div>
+          <h2 class="red-title" id="redHeading"><span class="red-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3L12 4z"/><path d="M12 10v4"/><circle cx="12" cy="17" r=".7" fill="currentColor" stroke="none"/></svg></span><span>这些情况不要等，<br>直接去医院</span></h2>
+          <p class="red-lead">孕期最怕「再观察观察」。出现下面任意一条，不要等第二天，也不要先在网上搜：打 120 或去分娩医院的产科急诊；带上产检本和医保卡。</p>
+          <span class="red-call">急救 120 · 产科急诊电话提前存进快捷拨号</span>
+        </div>
+        <ul class="red-list">
+          <li><strong>阴道出血：</strong>量多如月经、鲜红不止，或伴血块。</li>
+          <li><strong>腹痛或宫缩：</strong>剧烈腹痛、持续腰酸，或 37 周前出现规律宫缩。</li>
+          <li><strong>破水：</strong>不受控的清水样液体流出，记下时间和颜色，平躺垫高臀部去医院。</li>
+          <li><strong>胎动异常：</strong>比平时明显减少（如少一半以上）、2 小时少于 6 次，或突然剧烈后停止。</li>
+          <li><strong>血压警示：</strong>剧烈头痛、视物模糊、上腹/右上腹疼痛，或突然严重水肿。</li>
+          <li><strong>发热或脱水：</strong>体温 ≥38℃、寒战，或严重呕吐、腹泻、吃不下喝不下。</li>
+          <li><strong>血栓警示：</strong>小腿单侧肿痛、胸痛、呼吸困难或咯血。</li>
+          <li><strong>产后异常：</strong>1 小时浸透 1 片卫生巾的大出血、发热、伤口红肿流脓，或情绪崩溃、有伤害自己或宝宝的念头。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-copy"><strong>说明：</strong>这是一份按国家基本公共卫生服务孕产妇健康管理路径与常见三甲医院产检节奏整理的通用计划，不是诊疗意见，也不能替代面诊。具体检查项目、孕周、用药和费用，以建档医院、产检医生和当地医保政策为准；双胎、辅助生殖、瘢痕子宫、高血压、糖尿病、甲状腺疾病等情况，请按医生个体化方案加密产检。</div>
+    <div class="footer-meta">内容核对：2026年12月17日<br>进度仅保存在本机浏览器<br>祝一路顺利</div>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="settingsModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" aria-describedby="settingsDesc">
+    <button class="modal-close" id="closeSettings" type="button" aria-label="关闭预产期设置">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="modal-kicker">预产期设置</div>
+    <h3 id="settingsTitle">调整预产期</h3>
+    <p class="modal-text" id="settingsDesc">默认按 <strong>2026年12月17日 孕 8 周 0 天</strong> 推算，预产期是 <strong>2027年7月29日（周四）</strong>。如果医院 B 超已经给出预产期，以医院为准；修改后所有日期自动重算，打勾记录保留。</p>
+    <label class="field-label" id="eddGroupLabel">医院给出的预产期</label>
+    <div class="date-selects" role="group" aria-labelledby="eddGroupLabel">
+      <select id="eddYear" aria-label="预产期年份"></select><span>年</span>
+      <select id="eddMonth" aria-label="预产期月份"></select><span>月</span>
+      <select id="eddDay" aria-label="预产期日期"></select><span>日</span>
+    </div>
+    <p class="modal-preview" id="eddPreview">预产期：2027年7月29日（周四）</p>
+    <p class="modal-error" id="eddError" role="alert" hidden></p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="resetEdd" type="button">恢复默认</button>
+      <div class="modal-actions-right">
+        <button class="btn btn-secondary" id="cancelSettings" type="button">取消</button>
+        <button class="btn btn-primary" id="saveSettings" type="button">保存并重算</button>
+      </div>
+    </div>
+    <div class="modal-danger">
+      <span>想重新开始？</span>
+      <button type="button" id="clearProgress" class="link-danger">清空全部打勾和选择（保留预产期）</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     1. 数据
+     ============================================================ */
+
+  const STORAGE_KEY = 'mama-plan-v1';
+  const DEFAULT_EDD = '2027-07-29';
+
+  const CATS = [
+    { id: 'all', label: '全部' },
+    { id: 'check', label: '产检' },
+    { id: 'book', label: '预约' },
+    { id: 'admin', label: '证件报销' },
+    { id: 'health', label: '健康' },
+    { id: 'prep', label: '待产准备' }
+  ];
+
+  const CAT_LABEL = {
+    check: '产检',
+    book: '预约',
+    admin: '证件报销',
+    health: '健康',
+    prep: '待产准备',
+    choice: '关键选择'
+  };
+
+  const PHASES = [
+    { id: 'early', no: '01', name: '孕早期', color: '#d9487a', soft: '#ffe8f0', range: [56, 97] },
+    { id: 'mid', no: '02', name: '孕中期', color: '#6d5df0', soft: '#ecebff', range: [98, 195] },
+    { id: 'late', no: '03', name: '孕晚期', color: '#0e8a97', soft: '#e0f6f7', range: [196, 258] },
+    { id: 'birth', no: '04', name: '足月与分娩', color: '#d97706', soft: '#fff1dc', range: [259, 293] },
+    { id: 'post', no: '05', name: '产后与手续', color: '#0f8a5f', soft: '#e3f6ee', range: null }
+  ];
+
+  const TASKS = [
+    /* ---------- 孕早期：现在 – 13 周 +6 天 ---------- */
+    {
+      id: 't1', phase: 'early', cat: 'book', start: [8, 0], end: [12, 0], priority: 1,
+      title: '初筛 2–3 家医院，挂上早孕建档号',
+      desc: '先打电话给 2–3 家候选医院产科，问清：是否还接收你当前孕周建档、名额、材料清单、是否要求本院 NT 和大排畸。33 岁、无特殊合并症，不必只盯最顶级的医院，优先选「车程 30 分钟内 + 有新生儿科/ICU + 24 小时无痛 + 能约上号」的三级医院。'
+    },
+    {
+      id: 't2', phase: 'early', cat: 'check', start: [8, 0], end: [12, 6], priority: 1,
+      title: '完成建档 + 首次全面产检',
+      desc: '带夫妻双方身份证、结婚证、医保卡、户口本或居住证（以医院清单为准），空腹 8–10 小时抽血。常查血常规、尿常规、血型、肝肾功能、空腹血糖、甲功、传染病、心电图和早孕 B 超。先问社区要不要建册，再到医院建档；所有报告拍照存进同一个手机相册。'
+    },
+    {
+      id: 't3', phase: 'early', cat: 'admin', start: [8, 0], end: [12, 0], priority: 2,
+      title: '办理生育登记（线上就能办）',
+      desc: '在本地政务服务网、医保小程序或街道窗口办「生育登记 / 生育服务单」，通常要双方身份证、结婚证、户口本；各地叫法和所需材料略有不同。办好后保存电子回执，后面的生育保险和津贴会用到。'
+    },
+    {
+      id: 't4', phase: 'early', cat: 'admin', start: [8, 0], end: [14, 0], priority: 2,
+      title: '医保 / 生育保险备案，问清报销规则',
+      desc: '找单位 HR 或医保窗口确认：产检和住院怎么结算、要不要选定点医院、生育津贴是单位申报还是免申即享、需要哪些票据、申领时限多久。把 HR、医保窗口和医院产科电话存进通讯录。灵活就业或居民医保按当地政策办。'
+    },
+    {
+      id: 't5', phase: 'early', cat: 'book', start: [8, 0], end: [10, 6], priority: 1,
+      title: '预约 NT 超声（11–13+6 周做）',
+      desc: 'NT 只在孕 11 周 0 天到 13 周 6 天做，热门医院放号就被抢。建档当天就约，最好约在 12 周左右；检查不用空腹，穿分体上衣。约好后把日期设成手机日历提醒，别记错院区。'
+    },
+    {
+      id: 't6', phase: 'early', cat: 'check', start: [11, 0], end: [13, 6], priority: 2,
+      title: '完成 NT 超声 + 早期唐筛抽血',
+      desc: 'NT 是 B 超测胎儿颈后透明层，早唐是抽血，两者结合做早孕期风险评估。即使准备做 NIPT，NT 也建议按时做。NT 增厚或早唐高风险不等于宝宝一定有问题，下一步是遗传咨询，必要时做羊穿。'
+    },
+    {
+      id: 't7', phase: 'early', cat: 'check', start: [11, 0], end: [13, 6], priority: 2,
+      title: '决定产前筛查路线：NIPT 还是血清学筛查',
+      desc: '33 岁还没到 ≥35 岁的「高龄产前诊断」阈值，多数人可以在医生评估后选 NIPT（无创 DNA，适宜 12–22+6 周，常做 12–18 周）或早/中唐。NIPT 对 21-三体的检出率高，但仍是筛查，不能替代羊穿诊断；NT 增厚、筛查高风险、超声异常或有染色体异常孕产史，转产前诊断中心。'
+    },
+    {
+      id: 't8', phase: 'early', cat: 'health', start: [8, 0], end: [13, 6], priority: 2,
+      title: '复核叶酸、药物和饮食安全',
+      desc: '叶酸 0.4–0.8 mg/天至少吃到孕 12 周（有高危因素者按医生加量）；慢病药别自行停，先问产科和专科医生。禁酒戒烟，不吃生食和未杀菌奶制品；咖啡因每天不超过 200 mg（约 1 杯美式）。发热、牙痛、腹泻别硬扛，就诊时先说明怀孕。'
+    },
+    {
+      id: 't9', phase: 'early', cat: 'book', start: [9, 0], end: [18, 0], priority: 1,
+      title: '预约大排畸（20–24 周做）',
+      desc: '大排畸是 20–24 周的系统超声，常在 22–23 周做。热门医院要提前 1–2 个月约；NT 当天如果医院允许，直接把大排畸也约掉，最晚 16 周前确认约上。'
+    },
+
+    /* ---------- 孕中期：14 周 – 27 周 +6 天 ---------- */
+    {
+      id: 't10', phase: 'mid', cat: 'book', start: [14, 0], end: [20, 0], priority: 2,
+      title: '锁定产检 / 分娩医生，每次产检完就约下一次',
+      desc: '33 岁、无特殊高危，普通三甲产科的副主任医师团队通常足够。选定后问清：是否固定在同一组医生、下次号怎么约、临时发动由谁接诊、有没有线上问诊。每次产检结束前，先在前台或小程序约好下一次再走。'
+    },
+    {
+      id: 't11', phase: 'mid', cat: 'check', start: [16, 0], end: [20, 0], priority: 2,
+      title: '16–20 周产检 + 中期唐筛（未做 NIPT 者）',
+      desc: '建档医院通常每 4 周一次产检。没做 NIPT 或早唐的，这次做中期唐筛（15–20+6 周）；已经做了 NIPT 的按医生安排常规产检。唐筛高风险只是提示风险、不是确诊，下一步是遗传咨询、NIPT 或羊穿。顺便问医生要不要开始补铁、补钙。'
+    },
+    {
+      id: 't12', phase: 'mid', cat: 'check', start: [16, 0], end: [22, 6], priority: 2, soft: '如医生建议',
+      title: '遗传咨询 / 羊水穿刺（仅在医生建议时）',
+      desc: '适用于 NT 增厚、NIPT 或唐筛高风险、超声结构异常、既往染色体异常儿等情况。羊穿适宜 16–22+6 周（多在 18–22 周），是诊断性检查。做不做、什么时候做，由产前诊断中心评估；医生已建议的别拖，没有指征的也不必自己加做。'
+    },
+    {
+      id: 't13', phase: 'mid', cat: 'check', start: [20, 0], end: [24, 0], priority: 2,
+      title: '大排畸超声（20–24 周，建议 22–23 周）',
+      desc: '系统超声排查胎儿结构，不用空腹，穿分体衣；宝宝体位不配合，可能要出去走一走再照，预留半天。报告里「心室强光点、肾盂分离、脉络丛囊肿」等常是软指标，多数会自己消失，交给产前诊断医生结合其他筛查判断，别自己搜到失眠。'
+    },
+    {
+      id: 't14', phase: 'mid', cat: 'check', start: [24, 0], end: [28, 0], priority: 2,
+      title: '24–28 周产检 + 75g 糖耐量（OGTT）',
+      desc: '空腹 8–10 小时（能不能喝少量白水按医院要求）。先抽空腹血，5 分钟内喝完 75g 葡萄糖水，再抽服糖后 1 小时、2 小时的血；检查期间静坐、不吸烟、不进食。参考界值：空腹 5.1、1 小时 10.0、2 小时 8.5 mmol/L，任一项达到或超过即诊断妊娠期糖尿病（以医院报告为准）。确诊也别慌，多数靠饮食和运动能把血糖管住。'
+    },
+    {
+      id: 't15', phase: 'mid', cat: 'health', start: [24, 0], end: [28, 0], priority: 2,
+      title: '24–28 周复查：血常规、铁钙和体重',
+      desc: '复查血常规看有没有贫血，按医嘱补铁；奶制品、豆制品吃得少，问医生是否补钙。孕前体重正常（BMI 18.5–23.9）整个孕期约增重 8–14 kg，孕中晚期每周增重 0.4 kg 左右，具体目标让医生按你的孕前 BMI 算。每天量血压，出现头痛、视物模糊、上腹不适或水肿突然加重，立即就医。'
+    },
+    {
+      id: 't16', phase: 'mid', cat: 'prep', start: [16, 0], end: [28, 0], priority: 2,
+      title: '参加孕妇学校，实地看一次产房',
+      desc: '重点听分娩镇痛、呼吸减痛、母乳喂养和新生儿护理，拉上准爸爸一起。看产房时问清：能不能陪产、无痛是否 24 小时、导乐怎么收费、单间和 VIP 怎么排、有没有陪护床和停车位。把答案记进手机备忘录，后面做选择不靠猜。'
+    },
+    {
+      id: 't17', phase: 'mid', cat: 'health', start: [14, 0], end: [27, 6], priority: 2,
+      title: '孕中期运动 + 一次牙科检查',
+      desc: '没有医学禁忌时，每周约 150 分钟中等强度运动（快走、游泳、孕妇瑜伽），强度以「能说话、不能唱歌」为准；避免对抗、跳跃和长时间仰卧。孕中期是相对安全的窗口，之前拖着没处理的蛀牙、牙龈炎可以现在看，治疗前告诉牙医怀孕孕周。'
+    },
+    {
+      id: 't18', phase: 'mid', cat: 'prep', start: [20, 0], end: [28, 0], priority: 2,
+      title: '28 周前定好月子照护（月嫂 / 月子中心 / 家人）',
+      desc: '好月嫂和热门月子中心要提前 3–6 个月订。签合同前看清：服务天数、夜班安排、医院陪护怎么衔接、节假日是否加价、生病或临时换人怎么办、退改条款。预算有限时，优先把「产后头两周的夜间照护」安排好，比买一堆用不上的东西更值。'
+    },
+
+    /* ---------- 孕晚期：28 周 – 36 周 +6 天 ---------- */
+    {
+      id: 't19', phase: 'late', cat: 'check', start: [28, 0], end: [32, 0], priority: 2,
+      title: '28–32 周产检 + 小排畸 / 生长超声 + 血尿常规',
+      desc: '评估胎儿生长、羊水、胎盘位置，复查血常规和尿常规。从 28 周起产检改为每 2 周一次；这次顺便让医生教你数胎动的方法，并把下一次产检号约好。'
+    },
+    {
+      id: 't20', phase: 'late', cat: 'health', start: [28, 0], end: [30, 0], priority: 2,
+      title: '学会并开始每天数胎动（28 周起）',
+      desc: '固定时间数，比如早、中、晚各 1 小时，用医院教的方法记录。重点不是凑数字，而是熟悉宝宝自己的活跃节律：胎动比平时明显减少（如少一半以上）、2 小时少于 6 次，或突然剧烈一阵后停止，立即去产科急诊，别等到第二天。'
+    },
+    {
+      id: 't21', phase: 'late', cat: 'check', start: [32, 0], end: [34, 0], priority: 2,
+      title: '32–34 周产检 + 胎心监护（NST）',
+      desc: '按医院安排开始做胎心监护（NST），每次约 20–40 分钟；宝宝睡着不动时可能要延长或改天再做，不用紧张。32 周后仍是臀位或横位，医生会评估纠正或剖宫产方案，别自己做胸膝卧位，也别听偏方。'
+    },
+    {
+      id: 't22', phase: 'late', cat: 'check', start: [34, 0], end: [36, 0], priority: 2,
+      title: '34–36 周产检 + NST + 胎位评估',
+      desc: '每 2 周一次，评估胎位和胎儿大小。确认分娩医院的入院流程、夜间急诊入口、停车和证件要求；把产检本、证件、银行卡放进同一个文件袋，告诉准爸爸放在哪里。'
+    },
+    {
+      id: 't23', phase: 'late', cat: 'check', start: [35, 0], end: [36, 6], priority: 2,
+      title: '35–37 周 B 族链球菌（GBS）筛查',
+      desc: '取阴道和直肠拭子，基本不痛。GBS 阳性不代表不能顺产，也不代表宝宝一定感染；临产或破膜后按医嘱用抗生素即可。提前问医院是否开展、是否自费、多久出结果。'
+    },
+    {
+      id: 't24', phase: 'late', cat: 'check', start: [36, 0], end: [36, 6], priority: 2,
+      title: '36–37 周分娩方式评估 + 产前小结',
+      desc: '超声评估胎儿大小、羊水、胎盘和脐血流，量骨盆、做宫颈评分。和医生确认：顺产还是剖宫产、要不要试产、无痛和陪产怎么签字、有没有备血等准备。瘢痕子宫、臀位、前置胎盘、双胎等情况按医生个体化方案。'
+    },
+    {
+      id: 't25', phase: 'late', cat: 'prep', start: [32, 0], end: [36, 0], priority: 2,
+      title: '打包待产包，放到门口',
+      desc: '按下面的「入院待产包」清单打勾，证件袋、妈妈用品、宝宝用品分三个袋子装；36 周前放到门口或后备箱。提前问医院提供什么（产褥垫、宝宝衣服、脐带包等），别重复买。'
+    },
+    {
+      id: 't26', phase: 'late', cat: 'prep', start: [30, 0], end: [36, 0], priority: 2,
+      title: '定下分娩计划：无痛、陪产、导乐、断脐',
+      desc: '和医生确认医院能提供什么：24 小时无痛、陪产、导乐、延迟断脐、产后皮肤接触；哪些要提前签字、哪些发动当天决定。把偏好写成一页「分娩计划」，但记住母胎安全永远优先，顺转剖不是失败。'
+    },
+
+    /* ---------- 足月与分娩：37 周 – 41 周 +6 天 ---------- */
+    {
+      id: 't27', phase: 'birth', cat: 'check', start: [37, 0], end: [38, 0], priority: 2,
+      title: '37–38 周产检 + NST + 核对入院资料',
+      desc: '37 周起算足月，改为每周 1 次产检 + NST。核对待产包、证件、入院路线，把产科急诊和 120 存为快捷拨号。37 周后宝宝随时可能发动，不必刻意「熬到预产期」。'
+    },
+    {
+      id: 't28', phase: 'birth', cat: 'check', start: [38, 0], end: [39, 0], priority: 2,
+      title: '38–39 周产检 + NST',
+      desc: '继续每周产检和胎心监护，留意胎动和临产信号。见红、腰酸、假性宫缩变频繁都常见；破水或规律宫缩才需要去医院。'
+    },
+    {
+      id: 't29', phase: 'birth', cat: 'check', start: [39, 0], end: [40, 0], priority: 2,
+      title: '39–40 周产检 + NST',
+      desc: '预产期临近，确认医院入院要求（陪护人数、押金、证件），再复习一遍去医院的路线和夜间入口。宝宝「留级」很常见，保持散步和正常作息，不必焦虑。'
+    },
+    {
+      id: 't30', phase: 'birth', cat: 'check', start: [40, 0], end: [41, 0], priority: 2,
+      title: '40–41 周产检 + NST + 讨论引产',
+      desc: '到预产期没发动很正常，但别一直等。40–41 周复查超声和 NST，和医生讨论 41 周前引产的时机与方式（球囊、药物等，取决于宫颈条件）。≥42 周才是过期妊娠，风险会增加，尽量别拖到那时。'
+    },
+    {
+      id: 't31', phase: 'birth', cat: 'prep', start: [37, 0], end: [41, 0], priority: 2,
+      title: '识别临产信号，该去医院就去',
+      desc: '规律宫缩：初产妇大约每 5–6 分钟一次、持续 30 秒以上，且越来越强；经产妇更密就要走。破水：不管有没有宫缩，记下时间和羊水颜色，垫高臀部平躺，立即去医院。见红：量少可先观察；出血多或伴规律宫缩立即就医。拿不准，宁可多跑一趟。'
+    },
+
+    /* ---------- 产后与手续：宝宝出生后 ---------- */
+    {
+      id: 't32', phase: 'post', cat: 'admin', start: [40, 0], end: [40, 0], priority: 2,
+      dateLabel: '宝宝出生后 1 个月内（出院前能办就办）',
+      title: '办理《出生医学证明》，先取好宝宝名字',
+      desc: '不少医院出院前就能办，也可按当地流程线上申领；带双方身份证、结婚证、出院小结等（以医院告知为准）。先定好宝宝名字，证明上的名字提交后很难改；办好后多复印几份、拍照存档，落户、医保、疫苗都要用。'
+    },
+    {
+      id: 't33', phase: 'post', cat: 'health', start: [40, 0], end: [40, 0], priority: 2,
+      dateLabel: '宝宝出生后 24–72 小时（出院前）',
+      title: '新生儿首针疫苗 + 听力 / 遗传代谢病筛查',
+      desc: '体重和身体条件允许时，出生后 24 小时内接种乙肝疫苗第 1 针和卡介苗；出院前完成听力筛查，出生后 48–72 小时（充分喂养后）采足跟血做遗传代谢病筛查。早产、低体重、黄疸或住新生儿科的宝宝，按新生儿科安排补做。出院时问清下次疫苗时间、黄疸怎么复查、脐带怎么护理。'
+    },
+    {
+      id: 't34', phase: 'post', cat: 'admin', start: [40, 0], end: [40, 0], priority: 2,
+      dateLabel: '宝宝出生后 1 个月内（医保尽量 90 天内）',
+      title: '给宝宝落户 + 办新生儿医保',
+      desc: '落户一般要出生医学证明、父母身份证、结婚证、户口本；新生儿医保尽量在出生后 90 天内办（各地时限不同，先打医保电话确认），可按规定报销出生住院费用。能线上办就线上办，证件全部拍照备份。'
+    },
+    {
+      id: 't35', phase: 'post', cat: 'admin', start: [40, 0], end: [40, 0], priority: 2,
+      dateLabel: '产后按当地时限（常见 3–6 个月内）',
+      title: '申领生育津贴 / 报销分娩费用',
+      desc: '问 HR 或医保窗口：生育津贴是单位申报还是免申即享、住院分娩和产检费用怎么报、需要哪些材料。出生证明、出院小结、费用清单、发票、银行卡信息都留好；产检票据从第一次产检起就集中放一个信封。'
+    },
+    {
+      id: 't36', phase: 'post', cat: 'health', start: [40, 0], end: [40, 0], priority: 2,
+      dateLabel: '产后 0–6 周',
+      title: '产后照护与母乳支持',
+      desc: '早接触、早吸吮、按需哺乳；堵奶、乳头皲裂、发热寒战（警惕乳腺炎）及时找哺乳指导或就医。产妇尽量跟着宝宝补觉，家人分担夜间照护。出现大出血（1 小时浸透 1 片卫生巾）、发热 ≥38℃、单侧腿肿痛、胸痛气促、剧烈头痛或视物模糊，立即就医。'
+    },
+    {
+      id: 't37', phase: 'post', cat: 'check', start: [40, 0], end: [40, 0], priority: 2,
+      dateLabel: '产后 42 天左右（宝宝出生后约 6 周）',
+      title: '产后 42 天复查（妈妈 + 宝宝）',
+      desc: '妈妈查血压、体重、子宫复旧、恶露、伤口、盆底功能和血常规；孕期有糖尿病、甲状腺问题或高血压的，复查对应指标。宝宝测身高体重头围、查黄疸和髋关节，按医生安排补维生素 D（通常出生数日后每天 400 IU）。同时做产后抑郁筛查（EPDS）：情绪持续低落、失眠、想哭，甚至有伤害自己或宝宝的念头，要立刻告诉家人并求助医生。'
+    }
+  ];
+
+  const DECISIONS = [
+    {
+      id: 'd1', key: 'hospital',
+      title: '选定建档 / 分娩医院',
+      desc: '先定医院，后面的号源、医生和产房都围绕它展开。',
+      fieldLabel: '我们选定的医院和院区',
+      placeholder: '例：市妇幼保健院（本院区）',
+      error: '先填上你们选定的医院，再打勾确认。',
+      criteria: [
+        '有新生儿科 / NICU，能处理早产、窒息等突发情况',
+        '车程 30 分钟内，24 小时都有产科急诊和麻醉医生',
+        '明确接收你当前孕周建档，NT、大排畸能在本院完成',
+        '支持无痛分娩与陪产，产房房型、价格和退改写进协议'
+      ],
+      tip: '33 岁、无特殊合并症，三级综合医院或妇幼保健院的普通产科通常就够；不必为了「最好」跨城奔波，产检的可持续性更重要。'
+    },
+    {
+      id: 'd2', key: 'doctor',
+      title: '选定产检 / 分娩医生',
+      desc: '选医生不只看头衔，看门诊时间、团队连续性和沟通是否让你敢提问。',
+      fieldLabel: '我们选定的产检 / 分娩医生',
+      placeholder: '例：李医生（副主任医师，周一、周四上午）',
+      error: '先填上你们选定的医生，再打勾确认。',
+      criteria: [
+        '固定在同一个产检组，临时发动时团队能接上',
+        '门诊时间和你们的安排匹配，能稳定复诊',
+        '愿意回答问题，沟通方式不让你们更焦虑',
+        '孕期出现甲状腺、血糖、血压问题时，能对接相应专科'
+      ],
+      tip: '多数常规孕妈选副主任医师及以上的固定团队就够了。特需或私立买的是时间、隐私和陪伴，不是更安全的结局；先确认产检、分娩、新生儿是一条龙。'
+    },
+    {
+      id: 'd3', key: 'room',
+      title: '选定产房类型 + 镇痛 / 陪产',
+      desc: '顺产还是剖宫产、要不要陪产，先把房型和镇痛方式定下来，发动当天才不慌。',
+      fieldLabel: '我们选定的房型和镇痛 / 陪产方式',
+      placeholder: '例：单人间 + 无痛分娩 + 丈夫陪产',
+      error: '先填上你们选定的房型和镇痛方式，再打勾确认。',
+      criteria: [
+        '常见房型：普通多人间、双人间、单人间 / VIP、LDR 一体化',
+        '发动当天满房怎么安排，差价能不能退',
+        '无痛是否 24 小时随叫随到，麻醉评估什么时候做',
+        '陪产政策、导乐收费、陪护床、停车和餐食'
+      ],
+      tip: '顺产优先确认「24 小时无痛 + 陪产」；计划剖宫产则重点看病房私密性和陪护条件。签约前把价格、服务内容和退款规则写进合同，或至少保留聊天记录。'
+    }
+  ];
+
+  const BAG = [
+    {
+      id: 'docs', title: '证件与入院资料', color: '#5b54e8',
+      items: [
+        { id: 'b1', label: '双方身份证原件' },
+        { id: 'b2', label: '医保卡 / 社保卡' },
+        { id: 'b3', label: '产检本与全部报告' },
+        { id: 'b4', label: '结婚证、户口本' },
+        { id: 'b5', label: '银行卡与少量现金' },
+        { id: 'b6', label: '入院证 / 住院卡' }
+      ]
+    },
+    {
+      id: 'mom', title: '妈妈用品', color: '#d9487a',
+      items: [
+        { id: 'b7', label: '产褥垫 / 刀纸' },
+        { id: 'b8', label: '夜用卫生巾 / 安睡裤' },
+        { id: 'b9', label: '哺乳内衣 / 防溢乳垫' },
+        { id: 'b10', label: '宽松开衫 / 月子服' },
+        { id: 'b11', label: '防滑拖鞋 / 长袜' },
+        { id: 'b12', label: '牙刷 / 毛巾 / 脸盆' },
+        { id: 'b13', label: '吸管杯 / 保温杯' },
+        { id: 'b14', label: '乳头霜 / 基础护肤' },
+        { id: 'b15', label: '出院衣帽' },
+        { id: 'b16', label: '束腹带（按医院建议）' }
+      ]
+    },
+    {
+      id: 'baby', title: '宝宝用品', color: '#0e8a97',
+      items: [
+        { id: 'b17', label: 'NB 纸尿裤' },
+        { id: 'b18', label: '连体衣 2–3 套' },
+        { id: 'b19', label: '包被 / 小毯子' },
+        { id: 'b20', label: '纱布小方巾' },
+        { id: 'b21', label: '婴儿湿巾 / 棉柔巾' },
+        { id: 'b22', label: '护臀膏' },
+        { id: 'b23', label: '奶粉 / 奶瓶（备用，按医院要求）' },
+        { id: 'b24', label: '安全提篮（出院乘车用）' }
+      ]
+    },
+    {
+      id: 'partner', title: '陪产家属', color: '#d97706',
+      items: [
+        { id: 'b25', label: '换洗衣服 / 拖鞋' },
+        { id: 'b26', label: '零食 / 水 / 充电器' },
+        { id: 'b27', label: '陪护证 / 身份证' },
+        { id: 'b28', label: '宝宝名字备选清单' }
+      ]
+    }
+  ];
+
+  TASKS.forEach(function (t, index) {
+    t.no = index + 1;
+    t.startGA = t.start[0] * 7 + t.start[1];
+    t.endGA = t.end[0] * 7 + t.end[1];
+  });
+  DECISIONS.forEach(function (d, index) {
+    d.no = TASKS.length + index + 1;
+  });
+
+  const TOTAL = TASKS.length + DECISIONS.length;
+  const VALID_IDS = new Set(TASKS.map(function (t) { return t.id; }).concat(DECISIONS.map(function (d) { return d.id; })));
+  const BAG_ITEM_IDS = new Set();
+  BAG.forEach(function (g) { g.items.forEach(function (item) { BAG_ITEM_IDS.add(item.id); }); });
+
+  /* ============================================================
+     2. 基础工具
+     ============================================================ */
+
+  const $ = function (sel, root) { return (root || document).querySelector(sel); };
+  const $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  const pad2 = function (n) { return String(n).padStart(2, '0'); };
+  const WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function parseISODate(iso) {
+    if (typeof iso !== 'string') return null;
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+    if (!m) return null;
+    const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    const dt = new Date(y, mo - 1, d, 12, 0, 0, 0);
+    if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+    return dt;
+  }
+
+  function toISODate(dt) {
+    return dt.getFullYear() + '-' + pad2(dt.getMonth() + 1) + '-' + pad2(dt.getDate());
+  }
+
+  function addDays(dt, days) {
+    return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + days, 12, 0, 0, 0);
+  }
+
+  function diffDays(a, b) {
+    const ua = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
+    const ub = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
+    return Math.round((ua - ub) / 86400000);
+  }
+
+  function fmtLong(dt) {
+    return dt.getFullYear() + '年' + (dt.getMonth() + 1) + '月' + dt.getDate() + '日（' + WEEKDAYS[dt.getDay()] + '）';
+  }
+
+  function fmtShort(dt) {
+    const base = (dt.getMonth() + 1) + '月' + dt.getDate() + '日（' + WEEKDAYS[dt.getDay()] + '）';
+    return dt.getFullYear() === PLAN.today.getFullYear() ? base : dt.getFullYear() + '年' + base;
+  }
+
+  function fmtRange(start, end) {
+    if (diffDays(start, end) === 0) return fmtLong(start);
+    if (start.getFullYear() === end.getFullYear()) {
+      return start.getFullYear() + '年' + (start.getMonth() + 1) + '月' + start.getDate() + '日（' + WEEKDAYS[start.getDay()] + '）' +
+        '– ' + (end.getMonth() + 1) + '月' + end.getDate() + '日（' + WEEKDAYS[end.getDay()] + '）';
+    }
+    return fmtLong(start) + '– ' + fmtLong(end);
+  }
+
+  function gaText(gaDays) {
+    const g = Math.max(0, gaDays);
+    return '孕 ' + Math.floor(g / 7) + ' 周 ' + (g % 7) + ' 天';
+  }
+
+  function phaseAt(gaDays) {
+    if (gaDays < 98) return 'early';
+    if (gaDays < 196) return 'mid';
+    if (gaDays < 259) return 'late';
+    if (gaDays < 294) return 'birth';
+    return 'post';
+  }
+
+  function phaseMeta(id) {
+    for (let i = 0; i < PHASES.length; i++) {
+      if (PHASES[i].id === id) return PHASES[i];
+    }
+    return PHASES[0];
+  }
+
+  function phaseName(id) {
+    return phaseMeta(id).name;
+  }
+
+  function taskById(id) {
+    for (let i = 0; i < TASKS.length; i++) {
+      if (TASKS[i].id === id) return TASKS[i];
+    }
+    return null;
+  }
+
+  function decisionById(id) {
+    for (let i = 0; i < DECISIONS.length; i++) {
+      if (DECISIONS[i].id === id) return DECISIONS[i];
+    }
+    return null;
+  }
+
+  function decisionByKey(key) {
+    for (let i = 0; i < DECISIONS.length; i++) {
+      if (DECISIONS[i].key === key) return DECISIONS[i];
+    }
+    return null;
+  }
+
+  const ICON = {
+    check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>',
+    calendar: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="3"/><path d="M8 3.5v4M16 3.5v4M4 10h16"/></svg>'
+  };
+
+  /* ============================================================
+     3. 状态
+     ============================================================ */
+
+  const TODAY = (function () {
+    const d = new Date();
+    d.setHours(12, 0, 0, 0);
+    return d;
+  })();
+
+  let state;
+  let PLAN;
+  let justDoneId = null;
+  let toastTimer = null;
+  let openedBy = null;
+
+  function defaultState() {
+    return {
+      edd: DEFAULT_EDD,
+      done: {},
+      decisions: { hospital: '', doctor: '', room: '' },
+      bag: {}
+    };
+  }
+
+  function loadState() {
+    const base = defaultState();
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return base;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object') return base;
+      if (typeof parsed.edd === 'string' && parseISODate(parsed.edd)) base.edd = parsed.edd;
+      if (parsed.done && typeof parsed.done === 'object') {
+        Object.keys(parsed.done).forEach(function (key) {
+          if (parsed.done[key] === true && VALID_IDS.has(key)) base.done[key] = true;
+        });
+      }
+      if (parsed.decisions && typeof parsed.decisions === 'object') {
+        ['hospital', 'doctor', 'room'].forEach(function (key) {
+          if (typeof parsed.decisions[key] === 'string') base.decisions[key] = parsed.decisions[key].slice(0, 120);
+        });
+      }
+      if (parsed.bag && typeof parsed.bag === 'object') {
+        Object.keys(parsed.bag).forEach(function (key) {
+          if (parsed.bag[key] === true && BAG_ITEM_IDS.has(key)) base.bag[key] = true;
+        });
+      }
+    } catch (err) {
+      /* 浏览器禁用本地存储时，仍可在当前页面使用 */
+    }
+    return base;
+  }
+
+  function saveState() {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (err) {
+      /* 忽略隐私模式下的存储失败 */
+    }
+  }
+
+  function computePlan() {
+    const edd = parseISODate(state.edd) || parseISODate(DEFAULT_EDD);
+    const lmp = addDays(edd, -280);
+    return { edd: edd, lmp: lmp, today: TODAY, gaDays: diffDays(TODAY, lmp) };
+  }
+
+  function doneCount() {
+    let count = 0;
+    VALID_IDS.forEach(function (id) { if (state.done[id]) count++; });
+    return count;
+  }
+
+  function statusOf(task) {
+    if (state.done[task.id]) return 'done';
+    if (task.phase === 'post') return 'post';
+    if (PLAN.gaDays > task.endGA) return 'overdue';
+    if (PLAN.gaDays >= task.startGA) return 'active';
+    return 'upcoming';
+  }
+
+  function taskRange(task) {
+    if (task.dateLabel) return task.dateLabel;
+    return fmtRange(addDays(PLAN.lmp, task.startGA), addDays(PLAN.lmp, task.endGA));
+  }
+
+  function getActiveNow() {
+    const list = TASKS.filter(function (t) {
+      if (t.phase === 'post' || state.done[t.id]) return false;
+      const s = statusOf(t);
+      return s === 'active' || s === 'overdue';
+    });
+    list.sort(function (a, b) {
+      const sa = statusOf(a), sb = statusOf(b);
+      if (sa !== sb) return sa === 'overdue' ? -1 : 1;
+      return (a.endGA - b.endGA) || (a.priority - b.priority) || (a.no - b.no);
+    });
+    return list;
+  }
+
+  function getUpcoming() {
+    const list = TASKS.filter(function (t) {
+      return t.phase !== 'post' && !state.done[t.id] && statusOf(t) === 'upcoming';
+    });
+    list.sort(function (a, b) {
+      return (a.startGA - b.startGA) || (a.priority - b.priority) || (a.no - b.no);
+    });
+    return list;
+  }
+
+  function pickNow(limit) {
+    const active = getActiveNow();
+    const picks = active.slice(0, limit);
+    if (picks.length < limit) {
+      const upcoming = getUpcoming();
+      for (let i = 0; i < upcoming.length && picks.length < limit; i++) picks.push(upcoming[i]);
+    }
+    return picks;
+  }
+
+  /* ============================================================
+     4. 渲染
+     ============================================================ */
+
+  function renderHeader() {
+    const count = doneCount();
+    const pct = TOTAL ? Math.round(count / TOTAL * 100) : 0;
+    $('#headerCount').textContent = count + '/' + TOTAL;
+    $('#miniRing').style.setProperty('--p', pct + '%');
+    $('#miniProgress').setAttribute('aria-label', '全部行动完成进度 ' + count + '/' + TOTAL);
+    $('#heroTotal').textContent = TOTAL;
+  }
+
+  function renderHero() {
+    const left = diffDays(PLAN.edd, PLAN.today);
+    const pct = Math.max(0, Math.min(100, PLAN.gaDays / 280 * 100));
+    $('#heroGa').textContent = gaText(PLAN.gaDays);
+    $('#heroToday').textContent = fmtLong(PLAN.today);
+    $('#heroEdd').textContent = fmtLong(PLAN.edd);
+    $('#dashEdd').textContent = fmtLong(PLAN.edd);
+
+    if (left < 0) $('#heroLeftLabel').textContent = '已过预产期';
+    else if (left === 0) $('#heroLeftLabel').textContent = '预产期就是今天';
+    else $('#heroLeftLabel').textContent = '距离预产期';
+    $('#heroDaysLeft').textContent = Math.abs(left);
+
+    if (PLAN.gaDays >= 294) $('#heroPhase').textContent = '已过产期';
+    else if (PLAN.gaDays >= 280) $('#heroPhase').textContent = '已到预产期';
+    else $('#heroPhase').textContent = phaseName(phaseAt(PLAN.gaDays));
+
+    $('#trackFill').style.width = pct.toFixed(2) + '%';
+    $('#trackNow').style.left = Math.max(2, Math.min(98, pct)).toFixed(2) + '%';
+    $('#trackPct').textContent = '已走过 ' + Math.round(pct) + '%';
+    $('#dashDone').textContent = doneCount() + ' / ' + TOTAL;
+    $('#dashNow').textContent = getActiveNow().length + ' 项';
+  }
+
+  function renderFilters() {
+    $('#catFilters').innerHTML = CATS.map(function (c) {
+      const n = c.id === 'all' ? TASKS.length : TASKS.filter(function (t) { return t.cat === c.id; }).length;
+      return '<button class="chip" type="button" data-action="filter" data-cat="' + c.id + '" aria-pressed="' + (state.category === c.id) + '">' +
+        esc(c.label) + '<span class="count">' + n + '</span></button>';
+    }).join('');
+  }
+
+  function taskCardHtml(task) {
+    const status = statusOf(task);
+    const done = status === 'done';
+    const classes = ['task'];
+    if (done) classes.push('is-done');
+    if (justDoneId === task.id) classes.push('just-done');
+    let badge = '';
+    if (!done && status === 'active') badge = '<span class="state-badge active">进行中</span>';
+    if (!done && status === 'overdue') badge = '<span class="state-badge overdue">尽快补上</span>';
+    const soft = task.soft ? '<span class="task-tag-soft">' + esc(task.soft) + '</span>' : '';
+    return '<article class="' + classes.join(' ') + '" data-card="' + task.id + '">' +
+      '<div class="task-top">' +
+        '<button class="check" type="button" role="checkbox" aria-checked="' + done + '" data-action="toggle" data-id="' + task.id + '" aria-label="' + (done ? '取消完成' : '标记完成') + '：' + esc(task.title) + '">' + ICON.check + '</button>' +
+        '<div class="task-title-wrap">' +
+          '<div class="task-kicker"><span class="task-num">' + pad2(task.no) + '</span><span class="cat cat-' + task.cat + '">' + CAT_LABEL[task.cat] + '</span>' + badge + soft + '</div>' +
+          '<h3>' + esc(task.title) + '</h3>' +
+        '</div>' +
+      '</div>' +
+      '<div class="task-date">' + ICON.calendar + '<span>' + esc(taskRange(task)) + '</span></div>' +
+      '<p class="task-desc">' + esc(task.desc) + '</p>' +
+    '</article>';
+  }
+
+  function currentPhaseId() {
+    if (PLAN.gaDays >= 294) return 'post';
+    return phaseAt(PLAN.gaDays);
+  }
+
+  function renderTimeline() {
+    const wrap = $('#timelineList');
+    const summary = $('#filterSummary');
+    const visible = TASKS.filter(function (t) {
+      if (state.category !== 'all' && t.cat !== state.category) return false;
+      if (state.hideDone && state.done[t.id]) return false;
+      return true;
+    });
+    const filtered = state.category !== 'all' || state.hideDone;
+    summary.innerHTML = '<span>当前显示 <strong>' + visible.length + '</strong> / ' + TASKS.length + ' 项时间轴行动' + (filtered ? '（已筛选）' : '') + '</span>' +
+      '<span>点左上角圆圈打勾 · 进度自动保存在本机</span>';
+
+    if (!visible.length) {
+      const allDone = TASKS.every(function (t) { return state.done[t.id]; });
+      let title = '这个类别暂时没有任务';
+      let text = '换一个类别，或清除筛选看全部。';
+      if (allDone) {
+        title = '时间轴行动全部完成';
+        text = '40 项里还剩文末 3 项关键选择，做完就圆满了。';
+      } else if (state.hideDone) {
+        title = '当前筛选下没有未完成的任务';
+        text = '可以清除筛选查看已完成项，或去文末完成 3 项关键选择。';
+      }
+      wrap.innerHTML = '<div class="empty-state"><strong>' + title + '</strong>' + text + '<br><button class="btn btn-secondary" type="button" data-action="clear-filters">清除筛选，看全部</button></div>';
+      return;
+    }
+
+    const current = currentPhaseId();
+    wrap.innerHTML = PHASES.map(function (phase) {
+      const tasks = visible.filter(function (t) { return t.phase === phase.id; });
+      if (!tasks.length) return '';
+      const allPhase = TASKS.filter(function (t) { return t.phase === phase.id; });
+      const donePhase = allPhase.filter(function (t) { return !!state.done[t.id]; }).length;
+      const pct = allPhase.length ? Math.round(donePhase / allPhase.length * 100) : 0;
+      const sub = phase.id === 'post'
+        ? '宝宝出生后 – 产后 6 周'
+        : fmtRange(addDays(PLAN.lmp, phase.range[0]), addDays(PLAN.lmp, phase.range[1]));
+      const cards = tasks.map(taskCardHtml).join('');
+      return '<section class="phase" data-phase="' + phase.id + '" style="--phase-color:' + phase.color + ';--phase-soft:' + phase.soft + '" aria-label="' + phase.name + '">' +
+        '<div class="phase-head">' +
+          '<div class="phase-badge" aria-hidden="true">' + phase.no + '</div>' +
+          '<div class="phase-info">' +
+            '<div class="phase-title-line"><h3>' + phase.name + '</h3>' + (phase.id === current ? '<span class="phase-now-tag">当前阶段</span>' : '') + '</div>' +
+            '<div class="phase-sub">' + sub + '</div>' +
+          '</div>' +
+          '<div class="phase-progress">' +
+            '<span class="phase-count"><strong>' + donePhase + '</strong> / ' + allPhase.length + ' 完成</span>' +
+            '<span class="phase-bar" aria-hidden="true"><span style="width:' + pct + '%"></span></span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="task-grid">' + cards + '</div>' +
+      '</section>';
+    }).join('');
+  }
+
+  function nowCardHtml(task) {
+    const status = statusOf(task);
+    const cat = CAT_LABEL[task.cat] || '';
+    let when = '';
+    let cls = '';
+    if (status === 'overdue') {
+      when = '已过建议时间，尽快补上 · 原建议 ' + fmtShort(addDays(PLAN.lmp, task.endGA)) + ' 前';
+      cls = ' is-urgent';
+    } else if (status === 'active') {
+      if (task.endGA === PLAN.gaDays) when = '进行中 · 建议今天完成';
+      else when = '进行中 · 建议 ' + fmtShort(addDays(PLAN.lmp, task.endGA)) + ' 前完成';
+    } else {
+      const days = Math.max(1, task.startGA - PLAN.gaDays);
+      when = fmtShort(addDays(PLAN.lmp, task.startGA)) + ' 开始 · 还有 ' + days + ' 天';
+      cls = ' is-upcoming';
+    }
+    return '<article class="now-card">' +
+      '<button class="check" type="button" role="checkbox" aria-checked="false" data-action="toggle" data-id="' + task.id + '" aria-label="标记完成：' + esc(task.title) + '">' + ICON.check + '</button>' +
+      '<div class="now-body">' +
+        '<div class="now-meta"><span class="cat cat-' + task.cat + '">' + cat + '</span><span class="now-num">No.' + pad2(task.no) + '</span></div>' +
+        '<h3>' + esc(task.title) + '</h3>' +
+        '<p class="now-when' + cls + '">' + esc(when) + '</p>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderNow() {
+    const grid = $('#nowGrid');
+    const picks = pickNow(6);
+    if (!picks.length) {
+      const allDone = doneCount() >= TOTAL;
+      grid.innerHTML = '<div class="now-empty"><strong>' + (allDone ? '40 项全部完成，接下来安心等宝宝' : '按当前孕周，该做的都做完了') + '</strong>' +
+        (allDone ? '记得把待产包放门口，出现临产信号或安全红线里的情况，直接去医院。' : '后面的任务还没到时间。可以到时间轴看看接下来要准备什么，或者去文末完成关键选择。') + '</div>';
+      return;
+    }
+    grid.innerHTML = picks.map(nowCardHtml).join('');
+  }
+
+  function renderDecisions() {
+    $('#decisionGrid').innerHTML = DECISIONS.map(function (d) {
+      const done = !!state.done[d.id];
+      const val = state.decisions[d.key] || '';
+      return '<article class="decision-card' + (done ? ' is-done' : '') + (justDoneId === d.id ? ' just-done' : '') + '" data-decision="' + d.id + '">' +
+        '<div class="decision-top">' +
+          '<span class="decision-num">' + pad2(d.no) + '</span>' +
+          '<button class="check" type="button" role="checkbox" aria-checked="' + done + '" data-action="toggle" data-id="' + d.id + '" aria-label="' + (done ? '取消确认' : '确认已选定') + '：' + esc(d.title) + '">' + ICON.check + '</button>' +
+          '<span class="decision-status">' + (done ? '已确定' : '待确定') + '</span>' +
+        '</div>' +
+        '<h3>' + esc(d.title) + '</h3>' +
+        '<p class="decision-desc">' + esc(d.desc) + '</p>' +
+        '<label class="field-label" for="input-' + d.key + '">' + esc(d.fieldLabel) + '</label>' +
+        '<input class="decision-input" id="input-' + d.key + '" data-key="' + d.key + '" type="text" maxlength="80" autocomplete="off" spellcheck="false" placeholder="' + esc(d.placeholder) + '" value="' + esc(val) + '" aria-describedby="err-' + d.key + '">' +
+        '<p class="decision-error" id="err-' + d.key + '" hidden>' + esc(d.error) + '</p>' +
+        '<ul class="criteria">' + d.criteria.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' +
+        '<p class="decision-tip">' + esc(d.tip) + '</p>' +
+      '</article>';
+    }).join('');
+  }
+
+  function renderBag() {
+    $('#bagGroups').innerHTML = BAG.map(function (g) {
+      const chips = g.items.map(function (item) {
+        const on = !!state.bag[item.id];
+        return '<button class="bag-chip" type="button" data-action="bag" data-bag="' + item.id + '" data-group="' + g.id + '" aria-pressed="' + on + '">' +
+          '<span class="chip-check" aria-hidden="true">' + ICON.check + '</span><span>' + esc(item.label) + '</span></button>';
+      }).join('');
+      return '<section class="bag-group" data-bag-group="' + g.id + '" style="--group-color:' + g.color + '">' +
+        '<div class="bag-group-head"><h3>' + esc(g.title) + '</h3><span class="bag-group-count" data-group-count="' + g.id + '"></span></div>' +
+        '<div class="bag-chips">' + chips + '</div>' +
+      '</section>';
+    }).join('');
+    updateBagSummary();
+  }
+
+  function updateBagSummary() {
+    let total = 0, done = 0;
+    BAG.forEach(function (g) {
+      let gd = 0;
+      g.items.forEach(function (item) { if (state.bag[item.id]) gd++; });
+      total += g.items.length;
+      done += gd;
+      const countEl = document.querySelector('[data-group-count="' + g.id + '"]');
+      if (countEl) countEl.textContent = gd + ' / ' + g.items.length;
+    });
+    const text = document.getElementById('bagCountText');
+    const bar = document.getElementById('bagBarFill');
+    if (text) text.textContent = '已打包 ' + done + ' / ' + total + ' 件';
+    if (bar) bar.style.width = (total ? done / total * 100 : 0) + '%';
+  }
+
+  function renderAll() {
+    renderHeader();
+    renderHero();
+    renderTimeline();
+    renderNow();
+    renderDecisions();
+    renderBag();
+  }
+
+  function refreshAfterToggle() {
+    renderHeader();
+    renderHero();
+    renderTimeline();
+    renderNow();
+    renderDecisions();
+  }
+
+  /* ============================================================
+     5. 交互
+     ============================================================ */
+
+  function showToast(message) {
+    const toast = $('#toast');
+    toast.textContent = message;
+    toast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2300);
+  }
+
+  function celebrate() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const colors = ['#635bff', '#a855f7', '#ec4899', '#f59e0b', '#14b8a6', '#38bdf8'];
+    for (let i = 0; i < 34; i++) {
+      const piece = document.createElement('i');
+      piece.className = 'confetti';
+      piece.style.left = (4 + Math.random() * 92) + 'vw';
+      piece.style.background = colors[i % colors.length];
+      piece.style.setProperty('--dx', (Math.random() * 200 - 100).toFixed(0) + 'px');
+      piece.style.setProperty('--rot', (Math.random() * 1000 - 500).toFixed(0) + 'deg');
+      piece.style.animationDelay = (Math.random() * 0.35).toFixed(2) + 's';
+      piece.style.animationDuration = (2.1 + Math.random() * 0.9).toFixed(2) + 's';
+      if (i % 3 === 0) { piece.style.width = '6px'; piece.style.height = '6px'; piece.style.borderRadius = '50%'; }
+      document.body.appendChild(piece);
+      (function (node) { setTimeout(function () { node.remove(); }, 3600); })(piece);
+    }
+  }
+
+  function toggleTask(id, fromKeyboard) {
+    const decision = decisionById(id);
+    const done = !!state.done[id];
+
+    if (decision && !done) {
+      const input = document.getElementById('input-' + decision.key);
+      if (!input || !input.value.trim()) {
+        if (input) {
+          input.classList.add('is-error');
+          const err = document.getElementById('err-' + decision.key);
+          if (err) err.hidden = false;
+          input.focus();
+        }
+        showToast(decision.error);
+        return;
+      }
+    }
+
+    const task = taskById(id);
+    const title = decision ? decision.title : (task ? task.title : '');
+    if (done) delete state.done[id];
+    else state.done[id] = true;
+    saveState();
+
+    justDoneId = done ? null : id;
+    refreshAfterToggle();
+    justDoneId = null;
+
+    if (!done) {
+      const count = doneCount();
+      showToast(count >= TOTAL ? '40 项全部完成，祝一路顺利。' : '已完成：' + title);
+      if (count >= TOTAL) celebrate();
+    } else {
+      showToast('已恢复为未完成');
+    }
+
+    if (fromKeyboard) {
+      requestAnimationFrame(function () {
+        const btn = document.querySelector('.check[data-id="' + id + '"]');
+        if (btn && btn.offsetParent !== null) btn.focus({ preventScroll: true });
+      });
+    }
+  }
+
+  function toggleBag(id, btn) {
+    const on = !state.bag[id];
+    if (on) state.bag[id] = true;
+    else delete state.bag[id];
+    saveState();
+    if (btn) btn.setAttribute('aria-pressed', String(on));
+    updateBagSummary();
+  }
+
+  function setCategory(cat, fromKeyboard) {
+    if (state.category === cat) return;
+    state.category = cat;
+    renderFilters();
+    renderTimeline();
+    if (fromKeyboard) {
+      requestAnimationFrame(function () {
+        const chip = document.querySelector('.chip[data-cat="' + cat + '"]');
+        if (chip) chip.focus({ preventScroll: true });
+      });
+    }
+  }
+
+  function clearFilters(fromKeyboard) {
+    state.category = 'all';
+    state.hideDone = false;
+    $('#hideDone').checked = false;
+    renderFilters();
+    renderTimeline();
+    if (fromKeyboard) {
+      requestAnimationFrame(function () {
+        const chip = document.querySelector('.chip[data-cat="all"]');
+        if (chip) chip.focus({ preventScroll: true });
+      });
+    }
+  }
+
+  function selectCompareTab(which, focusTab) {
+    const isDoctor = which === 'doctor';
+    const tabDoctor = $('#tab-doctor');
+    const tabRoom = $('#tab-room');
+    tabDoctor.setAttribute('aria-selected', String(isDoctor));
+    tabRoom.setAttribute('aria-selected', String(!isDoctor));
+    tabDoctor.tabIndex = isDoctor ? 0 : -1;
+    tabRoom.tabIndex = isDoctor ? -1 : 0;
+    $('#panel-doctor').hidden = !isDoctor;
+    $('#panel-room').hidden = isDoctor;
+    if (focusTab) (isDoctor ? tabDoctor : tabRoom).focus();
+  }
+
+  /* ---------- 预产期弹窗 ---------- */
+
+  function fillYearOptions(selectedYear) {
+    const minYear = Math.min(TODAY.getFullYear() - 1, 2027, selectedYear);
+    const maxYear = Math.max(TODAY.getFullYear() + 1, 2028, selectedYear);
+    let html = '';
+    for (let y = minYear; y <= maxYear; y++) html += '<option value="' + y + '">' + y + '</option>';
+    $('#eddYear').innerHTML = html;
+  }
+
+  function fillMonthOptions() {
+    let html = '';
+    for (let m = 1; m <= 12; m++) html += '<option value="' + m + '">' + m + '</option>';
+    $('#eddMonth').innerHTML = html;
+  }
+
+  function rebuildDayOptions(year, month, preferredDay) {
+    const maxDay = new Date(year, month, 0).getDate();
+    const current = Number($('#eddDay').value) || preferredDay || 1;
+    const day = Math.min(Math.max(1, preferredDay || current), maxDay);
+    let html = '';
+    for (let d = 1; d <= maxDay; d++) html += '<option value="' + d + '">' + d + '</option>';
+    $('#eddDay').innerHTML = html;
+    $('#eddDay').value = String(day);
+  }
+
+  function populateEddSelects(iso) {
+    const dt = parseISODate(iso) || parseISODate(DEFAULT_EDD);
+    fillYearOptions(dt.getFullYear());
+    $('#eddYear').value = String(dt.getFullYear());
+    $('#eddMonth').value = String(dt.getMonth() + 1);
+    rebuildDayOptions(dt.getFullYear(), dt.getMonth() + 1, dt.getDate());
+    updateEddPreview();
+  }
+
+  function readEddSelects() {
+    const y = Number($('#eddYear').value), m = Number($('#eddMonth').value), d = Number($('#eddDay').value);
+    if (!y || !m || !d) return null;
+    const dt = new Date(y, m - 1, d, 12, 0, 0, 0);
+    if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+    return dt;
+  }
+
+  function setEddError(message) {
+    const err = $('#eddError');
+    if (message) { err.textContent = message; err.hidden = false; }
+    else { err.hidden = true; err.textContent = ''; }
+  }
+
+  function updateEddPreview() {
+    const dt = readEddSelects();
+    $('#eddPreview').textContent = dt ? '预产期：' + fmtLong(dt) : '请选择有效的预产期';
+  }
+
+  function openSettings(opener) {
+    openedBy = opener || document.activeElement;
+    setEddError('');
+    populateEddSelects(state.edd);
+    $('#settingsModal').hidden = false;
+    document.body.classList.add('modal-open');
+    setTimeout(function () { $('#eddYear').focus(); }, 30);
+  }
+
+  function closeSettings() {
+    $('#settingsModal').hidden = true;
+    document.body.classList.remove('modal-open');
+    if (openedBy && typeof openedBy.focus === 'function') openedBy.focus({ preventScroll: true });
+    openedBy = null;
+  }
+
+  function saveEdd() {
+    const dt = readEddSelects();
+    if (!dt) { setEddError('请选择有效的预产期日期。'); return; }
+    const away = diffDays(dt, TODAY);
+    if (away < -7 || away > 280) {
+      setEddError('这个日期离今天太远，不像是当前这胎的预产期。请填写医院给出的日期（今天前 7 天到今天后 280 天之间）。');
+      return;
+    }
+    state.edd = toISODate(dt);
+    saveState();
+    PLAN = computePlan();
+    closeSettings();
+    renderAll();
+    showToast('预产期已更新为 ' + fmtLong(dt) + '，全部日期已重算');
+  }
+
+  function clearAllProgress() {
+    const ok = window.confirm('确定清空全部打勾、三项选择和待产包清单吗？预产期会保留，此操作不可撤销。');
+    if (!ok) return;
+    state.done = {};
+    state.decisions = { hospital: '', doctor: '', room: '' };
+    state.bag = {};
+    state.category = 'all';
+    state.hideDone = false;
+    $('#hideDone').checked = false;
+    saveState();
+    closeSettings();
+    renderFilters();
+    renderAll();
+    showToast('已清空，全部重新开始');
+  }
+
+  /* ---------- 事件绑定 ---------- */
+
+  function bindEvents() {
+    document.addEventListener('click', function (e) {
+      const actionEl = e.target.closest('[data-action]');
+      if (actionEl) {
+        const action = actionEl.dataset.action;
+        const fromKeyboard = e.detail === 0;
+        if (action === 'toggle') { toggleTask(actionEl.dataset.id, fromKeyboard); return; }
+        if (action === 'bag') { toggleBag(actionEl.dataset.bag, actionEl); return; }
+        if (action === 'filter') { setCategory(actionEl.dataset.cat, fromKeyboard); return; }
+        if (action === 'clear-filters') { clearFilters(fromKeyboard); return; }
+      }
+      const opener = e.target.closest('.js-open-settings');
+      if (opener) { e.preventDefault(); openSettings(opener); return; }
+      if (e.target.closest('#closeSettings') || e.target.closest('#cancelSettings')) { closeSettings(); return; }
+    });
+
+    $('#settingsModal').addEventListener('mousedown', function (e) {
+      if (e.target === $('#settingsModal')) closeSettings();
+    });
+
+    $('#hideDone').addEventListener('change', function (e) {
+      state.hideDone = e.target.checked;
+      renderTimeline();
+    });
+
+    document.addEventListener('input', function (e) {
+      const input = e.target.closest ? e.target.closest('.decision-input[data-key]') : null;
+      if (!input) return;
+      const decision = decisionByKey(input.dataset.key);
+      if (!decision) return;
+      state.decisions[decision.key] = input.value.slice(0, 120);
+      saveState();
+      input.classList.remove('is-error');
+      const err = document.getElementById('err-' + decision.key);
+      if (err) err.hidden = true;
+    });
+
+    $('#eddYear').addEventListener('change', function () {
+      rebuildDayOptions(Number($('#eddYear').value), Number($('#eddMonth').value));
+      setEddError('');
+      updateEddPreview();
+    });
+    $('#eddMonth').addEventListener('change', function () {
+      rebuildDayOptions(Number($('#eddYear').value), Number($('#eddMonth').value));
+      setEddError('');
+      updateEddPreview();
+    });
+    $('#eddDay').addEventListener('change', function () {
+      setEddError('');
+      updateEddPreview();
+    });
+
+    $('#resetEdd').addEventListener('click', function () {
+      populateEddSelects(DEFAULT_EDD);
+      setEddError('');
+    });
+    $('#saveSettings').addEventListener('click', saveEdd);
+    $('#clearProgress').addEventListener('click', clearAllProgress);
+
+    $$('.tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        selectCompareTab(tab.id === 'tab-room' ? 'room' : 'doctor', false);
+      });
+    });
+    $('.tabs').addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      const current = document.activeElement && document.activeElement.id === 'tab-room' ? 'room' : 'doctor';
+      selectCompareTab(current === 'doctor' ? 'room' : 'doctor', true);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      const modalOpen = !$('#settingsModal').hidden;
+      if (!modalOpen) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeSettings(); return; }
+      if (e.key === 'Tab') {
+        const focusable = $$('button, select', $('.modal')).filter(function (el) {
+          return !el.disabled && el.offsetParent !== null;
+        });
+        if (!focusable.length) return;
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+  }
+
+  /* ============================================================
+     6. 启动
+     ============================================================ */
+
+  function init() {
+    state = loadState();
+    state.category = 'all';
+    state.hideDone = false;
+    PLAN = computePlan();
+    fillMonthOptions();
+    bindEvents();
+    renderFilters();
+    renderAll();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>
